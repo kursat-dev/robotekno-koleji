@@ -1,0 +1,158 @@
+"use client";
+
+import Link from "next/link";
+import { startTransition, useActionState } from "react";
+import { basvuruGonder, type BasvuruDurumu } from "@/app/(site)/basvuru-eylem";
+import { BASVURU_SINIFLARI } from "@/lib/site";
+import { Simge } from "./Simge";
+
+function Alan({
+  ad,
+  etiket,
+  durum,
+  zorunlu = false,
+  ipucu,
+  children,
+}: {
+  ad: string;
+  etiket: string;
+  durum: BasvuruDurumu;
+  zorunlu?: boolean;
+  ipucu?: string;
+  children: (ozellikler: { id: string; name: string; defaultValue: string; "aria-invalid": boolean; "aria-describedby"?: string; required: boolean }) => React.ReactNode;
+}) {
+  const hata = durum?.alanlar?.[ad];
+  return (
+    <div>
+      <label htmlFor={ad} className="mb-1.5 block text-[14.5px] font-medium">
+        {etiket} {!zorunlu && <span className="font-normal text-soluk">(isteğe bağlı)</span>}
+      </label>
+      {children({
+        id: ad,
+        name: ad,
+        defaultValue: durum?.degerler?.[ad] ?? "",
+        "aria-invalid": Boolean(hata),
+        "aria-describedby": hata ? `${ad}-hata` : ipucu ? `${ad}-ipucu` : undefined,
+        required: zorunlu,
+      })}
+      {hata ? (
+        <p id={`${ad}-hata`} className="mt-1.5 text-[13.5px] text-[#b42318]">
+          {hata}
+        </p>
+      ) : (
+        ipucu && (
+          <p id={`${ad}-ipucu`} className="mt-1.5 text-[13.5px] text-soluk">
+            {ipucu}
+          </p>
+        )
+      )}
+    </div>
+  );
+}
+
+export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit"; damga: string }) {
+  const [durum, gonder, bekliyor] = useActionState(basvuruGonder, null);
+
+  if (durum?.tamam) {
+    return (
+      <div role="status" className="rounded-kart bg-yumusak p-8 text-center sm:p-12">
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#1f9d61] text-white">
+          <Simge ad="tamam" boyut={26} />
+        </span>
+        <h2 className="mt-5 text-[28px] tracking-[-0.05em]">Başvurunuz bize ulaştı.</h2>
+        <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-[1.55] text-ikincil">En kısa sürede sizi arayarak bilgi vereceğiz. İlginiz için teşekkür ederiz.</p>
+        <Link href="/" className="dugme dugme-koyu mt-7">
+          Ana sayfaya dön
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      action={gonder}
+      onSubmit={(e) => {
+        // React eylem bitince formu sıfırlar; hata durumunda yazılanlar kaybolmasın diye gönderimi kendimiz başlatırız.
+        e.preventDefault();
+        const veri = new FormData(e.currentTarget);
+        startTransition(() => gonder(veri));
+      }}
+      className="flex flex-col gap-5"
+      noValidate
+    >
+      <input type="hidden" name="tur" value={tur} />
+      <input type="hidden" name="damga" value={damga} />
+      {/* Botlar için tuzak alan: insanlar görmez, doldurmaz. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+        <label htmlFor="web_sitesi">Bu alanı boş bırakın</label>
+        <input id="web_sitesi" name="web_sitesi" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {durum?.hata && (
+        <p role="alert" className="rounded-2xl border border-[#fecdca] bg-[#fef3f2] px-4 py-3 text-[14.5px] text-[#b42318]">
+          {durum.hata}
+        </p>
+      )}
+
+      <fieldset className="flex flex-col gap-5">
+        <legend className="etiket mb-4">{`{ öğrenci }`}</legend>
+        <Alan ad="ogrenciAd" etiket="Öğrencinin adı soyadı" durum={durum} zorunlu>
+          {(o) => <input {...o} type="text" autoComplete="off" maxLength={120} className="alan" />}
+        </Alan>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Alan ad="sinif" etiket={tur === "erken_kayit" ? "Kayıt olacağı sınıf" : "Şu an okuduğu sınıf"} durum={durum} zorunlu>
+            {(o) => (
+              <select {...o} className="alan">
+                <option value="">Seçin</option>
+                {BASVURU_SINIFLARI.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Alan>
+          <Alan ad="mevcutOkul" etiket="Şu anki okulu" durum={durum}>
+            {(o) => <input {...o} type="text" autoComplete="off" maxLength={160} className="alan" />}
+          </Alan>
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-3 flex flex-col gap-5">
+        <legend className="etiket mb-4">{`{ veli }`}</legend>
+        <Alan ad="veliAd" etiket="Velinin adı soyadı" durum={durum} zorunlu>
+          {(o) => <input {...o} type="text" autoComplete="name" maxLength={120} className="alan" />}
+        </Alan>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Alan ad="veliTelefon" etiket="Cep telefonu" durum={durum} zorunlu ipucu="Sizi bu numaradan arayacağız.">
+            {(o) => <input {...o} type="tel" inputMode="tel" autoComplete="tel" placeholder="05XX XXX XX XX" maxLength={20} className="alan" />}
+          </Alan>
+          <Alan ad="veliEposta" etiket="E-posta" durum={durum}>
+            {(o) => <input {...o} type="email" inputMode="email" autoComplete="email" maxLength={160} className="alan" />}
+          </Alan>
+        </div>
+        <Alan ad="mesaj" etiket="Eklemek istedikleriniz" durum={durum}>
+          {(o) => <textarea {...o} rows={4} maxLength={1000} className="alan" />}
+        </Alan>
+      </fieldset>
+
+      <div>
+        <label className="flex items-start gap-3 text-[14.5px] leading-[1.5]">
+          <input type="checkbox" name="kvkk" required aria-invalid={Boolean(durum?.alanlar?.kvkk)} className="mt-0.5 size-5 shrink-0 accent-[#171717]" />
+          <span>
+            <Link href="/kvkk" target="_blank" className="font-medium underline underline-offset-2">
+              KVKK Aydınlatma Metni
+            </Link>
+            ’ni okudum; bu formdaki kişisel verilerin başvurunun değerlendirilmesi ve benimle iletişime geçilmesi amacıyla işlenmesine açık rıza
+            veriyorum.
+          </span>
+        </label>
+        {durum?.alanlar?.kvkk && <p className="mt-1.5 pl-8 text-[13.5px] text-[#b42318]">{durum.alanlar.kvkk}</p>}
+      </div>
+
+      <button type="submit" disabled={bekliyor} className="dugme dugme-koyu mt-2 !min-h-[52px] w-full !text-[16px] sm:w-auto sm:self-start sm:!px-10">
+        {bekliyor ? "Gönderiliyor…" : "Başvuruyu gönder"}
+      </button>
+    </form>
+  );
+}

@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cerceve: #eeeef0;
+  --color-yuzey: #ffffff;
+  --color-yumusak: #f4f4f5;
+  --color-cizgi: #e8e8eb;
+  --color-murekkep: #171717;
+  --color-ikincil: #5f5f66;
+  --color-soluk: #9a9aa1;
+  --color-vurgu: #ff5a2b;
+  --color-vurgu-koyu: #d9441a;
+  --color-lacivert: #14233a;
+  --color-gece: #0c1626;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-bodoni), ui-serif, Georgia, serif;
+
+  --radius-panel: 28px;
+  --radius-kart: 20px;
+
+  --shadow-kart: 0 1px 2px rgb(23 23 23 / 0.04), 0 12px 32px -12px rgb(23 23 23 / 0.12);
+  --shadow-yuksek: 0 2px 4px rgb(23 23 23 / 0.04), 0 24px 60px -20px rgb(23 23 23 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cerceve);
+    color: var(--color-murekkep);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-vurgu);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-murekkep);
+    color: #fff;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .dugme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.35rem;
+    border-radius: 100px;
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .dugme:active {
+    transform: scale(0.98);
+  }
+  .dugme-koyu {
+    background: var(--color-murekkep);
+    color: #fff;
+  }
+  .dugme-koyu:hover {
+    background: #000;
+  }
+  .dugme-acik {
+    background: #fff;
+    color: var(--color-murekkep);
+  }
+  .dugme-acik:hover {
+    background: var(--color-yumusak);
+  }
+  .dugme-cizgi {
+    border: 1px solid var(--color-murekkep);
+    color: var(--color-murekkep);
+  }
+  .dugme-cizgi:hover {
+    background: var(--color-murekkep);
+    color: #fff;
+  }
+  .dugme-cam {
+    background: rgb(255 255 255 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.3);
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+  .dugme-cam:hover {
+    background: rgb(255 255 255 / 0.26);
+  }
+  .dugme-vurgu {
+    background: var(--color-vurgu);
+    color: #fff;
+  }
+  .dugme-vurgu:hover {
+    background: var(--color-vurgu-koyu);
+  }
+  .dugme[disabled],
+  .dugme[aria-disabled="true"] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .etiket {
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-ikincil);
+  }
+
+  .alan {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.95rem;
+    border-radius: 14px;
+    border: 1px solid var(--color-cizgi);
+    background: #fff;
+    font-size: 16px; /* iOS'ta odaklanınca yakınlaştırmayı önler */
+    letter-spacing: -0.01em;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .alan:hover {
+    border-color: #cfcfd4;
+  }
+  .alan:focus {
+    outline: none;
+    border-color: var(--color-murekkep);
+    box-shadow: 0 0 0 3px rgb(23 23 23 / 0.08);
+  }
+  .alan[aria-invalid="true"] {
+    border-color: #d92d20;
+  }
+  textarea.alan {
+    min-height: 120px;
+    line-height: 1.55;
+  }
+
+  .desen {
+    background-image:
+      radial-gradient(circle at 78% 30%, rgb(255 255 255 / 0.1) 0, transparent 42%),
+      radial-gradient(circle at 12% 90%, rgb(255 90 43 / 0.22) 0, transparent 38%),
+      linear-gradient(160deg, #22344f 0%, var(--color-lacivert) 45%, var(--color-gece) 100%);
+  }
+  .halkalar {
+    background-image: repeating-radial-gradient(circle at 80% 42%, transparent 0 58px, rgb(255 255 255 / 0.07) 58px 59px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
