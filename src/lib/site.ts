@@ -62,15 +62,16 @@ export const ALANLAR = ["Robotik Kodlama", "Yazılım Geliştirme", "Yapay Zekâ
 
 /**
  * Ana sayfadaki "programlar" şeridi (başlıklar okulun mevcut sitesinden).
- * `gorsel` verilirse (ör. "/marka/girisimcilik.jpg") kartın zemininde fotoğraf gösterilir.
+ * `gorsel` kartın zeminindeki fotoğraftır (public/marka/program/). Şimdilik Lerova şablonunun
+ * temsilî görselleri kullanılıyor; okulun kendi fotoğrafları gelince aynı adla değiştirilir.
  */
 export const PROGRAMLAR: { baslik: string; simge: "ampul" | "dil" | "bilim" | "canta" | "oyun" | "deney"; gorsel?: string }[] = [
-  { baslik: "Girişimcilik ve Proje Eğitimi", simge: "ampul" },
-  { baslik: "Etkili Yabancı Dil", simge: "dil" },
-  { baslik: "Bilimsel Projeler", simge: "bilim" },
-  { baslik: "İş Dünyası Birliği", simge: "canta" },
-  { baslik: "Zekâ ve Akıl Oyunları", simge: "oyun" },
-  { baslik: "Laboratuvar Uygulamaları", simge: "deney" },
+  { baslik: "Girişimcilik ve Proje Eğitimi", simge: "ampul", gorsel: "/marka/program/girisimcilik.jpg" },
+  { baslik: "Etkili Yabancı Dil", simge: "dil", gorsel: "/marka/program/yabanci-dil.jpg" },
+  { baslik: "Bilimsel Projeler", simge: "bilim", gorsel: "/marka/program/bilimsel-projeler.jpg" },
+  { baslik: "İş Dünyası Birliği", simge: "canta", gorsel: "/marka/program/is-dunyasi.jpg" },
+  { baslik: "Zekâ ve Akıl Oyunları", simge: "oyun", gorsel: "/marka/program/akil-oyunlari.jpg" },
+  { baslik: "Laboratuvar Uygulamaları", simge: "deney", gorsel: "/marka/program/laboratuvar.jpg" },
 ];
 
 /** Katılınan yarışmalar / kurumlar şeridi. Boşsa bölüm gösterilmez. */

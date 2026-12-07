@@ -174,7 +174,7 @@ export default async function AnaSayfa() {
             <li key={pr.baslik} data-belir style={gecikme(Math.min(n, 3))} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31.5%]">
               <div className="group kalkan relative flex aspect-[4/5] min-h-[380px] w-full overflow-hidden rounded-kart bg-gece text-white">
                 <Gorsel src={pr.gorsel ?? null} alt="" sizes="(min-width: 1024px) 32vw, 78vw" className="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0c]/0 via-[#0a0a0c]/25 to-[#0a0a0c]/85" />
+                <div className="absolute inset-0 bg-gradient-to-b from-gece/30 via-gece/55 via-55% to-[#070b14]/95" />
                 <span aria-hidden="true" className="absolute top-4 right-6 font-serif text-[88px] leading-none text-white/10 italic">
                   {String(n + 1).padStart(2, "0")}
                 </span>
