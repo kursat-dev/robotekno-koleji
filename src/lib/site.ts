@@ -34,6 +34,9 @@ export const MENU = [
   { ad: "İletişim", yol: "/iletisim" },
 ] as const;
 
+/** Bursluluk sınavı için son başvuru tarihi. Boş bırakılırsa sitede gösterilmez. */
+export const BURSLULUK_SON_BASVURU = "10 Ocak 2027";
+
 /** Başvuru formlarında seçilebilen sınıflar. */
 export const BASVURU_SINIFLARI = ["8. sınıf", "9. sınıf", "10. sınıf"] as const;
 
@@ -104,7 +107,7 @@ export const SSS = [
   {
     soru: "Bursluluk sınavına nasıl başvurabilirim?",
     yanit:
-      "8, 9 ve 10. sınıf öğrencileri bu sitedeki Bursluluk Sınavı formunu doldurarak başvurabilir. Başvurunuz bize ulaştıktan sonra sınav tarihi ve yeri için sizi ararız.",
+      "8, 9 ve 10. sınıf öğrencileri bu sitedeki Bursluluk Sınavı formunu doldurarak başvurabilir. Son başvuru tarihi 10 Ocak 2027’dir. Başvurunuz bize ulaştıktan sonra sınav tarihi ve yeri için sizi ararız.",
   },
   {
     soru: "Erken kayıt kimler için?",
