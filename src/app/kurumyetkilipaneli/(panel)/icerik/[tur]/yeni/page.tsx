@@ -13,7 +13,7 @@ export default async function YeniIcerik({ params }: { params: Promise<{ tur: st
   return (
     <div className="max-w-3xl">
       <PanelBasligi baslik={`Yeni ${t.tekil.toLocaleLowerCase("tr-TR")}`} />
-      <IcerikFormu tur={tur} turAdi={t.tekil} geriYol={`/yonetim/icerik/${t.yol}`} kayit={null} tarihDegeri={girdiTarihi(new Date())} />
+      <IcerikFormu tur={tur} turAdi={t.tekil} geriYol={`/kurumyetkilipaneli/icerik/${t.yol}`} kayit={null} tarihDegeri={girdiTarihi(new Date())} />
     </div>
   );
 }

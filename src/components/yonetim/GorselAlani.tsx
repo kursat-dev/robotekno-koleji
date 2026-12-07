@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { gorselYukle } from "@/app/yonetim/eylemler";
+import { gorselYukle } from "@/app/kurumyetkilipaneli/eylemler";
 
 const EN_UZUN_KENAR = 2000;
 

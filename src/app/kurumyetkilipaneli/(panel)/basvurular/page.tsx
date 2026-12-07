@@ -31,7 +31,7 @@ export default async function Basvurular({ searchParams }: { searchParams: Promi
           {sekmeler.map((s) => (
             <Link
               key={s.ad}
-              href={s.deger ? `/yonetim/basvurular?tur=${s.deger}` : "/yonetim/basvurular"}
+              href={s.deger ? `/kurumyetkilipaneli/basvurular?tur=${s.deger}` : "/kurumyetkilipaneli/basvurular"}
               className={`rounded-full px-3.5 py-2 text-[14px] font-medium ${tur === s.deger ? "bg-white shadow-kart" : "text-ikincil"}`}
             >
               {s.ad}
@@ -39,7 +39,7 @@ export default async function Basvurular({ searchParams }: { searchParams: Promi
           ))}
         </div>
         {liste.length > 0 && (
-          <a href={`/yonetim/basvurular/disa-aktar${tur ? `?tur=${tur}` : ""}`} className="dugme dugme-cizgi !min-h-10">
+          <a href={`/kurumyetkilipaneli/basvurular/disa-aktar${tur ? `?tur=${tur}` : ""}`} className="dugme dugme-cizgi !min-h-10">
             Excel için indir
           </a>
         )}
@@ -50,7 +50,7 @@ export default async function Basvurular({ searchParams }: { searchParams: Promi
         <ul className="divide-y divide-cizgi rounded-2xl border border-cizgi">
           {liste.map((b) => (
             <li key={b.id}>
-              <Link href={`/yonetim/basvurular/${b.id}`} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-3.5 hover:bg-yumusak md:grid-cols-[1.4fr_1fr_1fr_auto]">
+              <Link href={`/kurumyetkilipaneli/basvurular/${b.id}`} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-3.5 hover:bg-yumusak md:grid-cols-[1.4fr_1fr_1fr_auto]">
                 <span className="min-w-0">
                   <span className="block truncate text-[15.5px] font-medium">{b.ogrenciAd}</span>
                   <span className="block text-[13.5px] text-ikincil">

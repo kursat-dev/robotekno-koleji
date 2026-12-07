@@ -8,7 +8,7 @@ export function PanelMenu({ ogeler }: { ogeler: { ad: string; yol: string; rozet
   return (
     <nav aria-label="Yönetim menüsü" className="flex gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:overflow-visible">
       {ogeler.map((o) => {
-        const etkin = o.yol === "/yonetim" ? yol === o.yol : yol.startsWith(o.yol);
+        const etkin = o.yol === "/kurumyetkilipaneli" ? yol === o.yol : yol.startsWith(o.yol);
         return (
           <Link
             key={o.yol}

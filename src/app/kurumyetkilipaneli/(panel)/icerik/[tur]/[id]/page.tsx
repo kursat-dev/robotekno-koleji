@@ -28,7 +28,7 @@ export default async function IcerikDuzenle({ params }: { params: Promise<{ tur:
           </Link>
         </p>
       )}
-      <IcerikFormu key={kayit.guncelleme.getTime()} tur={tur} turAdi={t.tekil} geriYol={`/yonetim/icerik/${t.yol}`} kayit={kayit} tarihDegeri={girdiTarihi(kayit.tarih)} />
+      <IcerikFormu key={kayit.guncelleme.getTime()} tur={tur} turAdi={t.tekil} geriYol={`/kurumyetkilipaneli/icerik/${t.yol}`} kayit={kayit} tarihDegeri={girdiTarihi(kayit.tarih)} />
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { startTransition, useActionState } from "react";
-import { girisYap, icerikKaydet, icerikSil, kadroKaydet, kadroSil, sifreDegistir, type Durum } from "@/app/yonetim/eylemler";
+import { girisYap, icerikKaydet, icerikSil, kadroKaydet, kadroSil, sifreDegistir, type Durum } from "@/app/kurumyetkilipaneli/eylemler";
 import type { Icerik, KadroUyesi } from "@/db/schema";
 import { GorselAlani } from "./GorselAlani";
 
@@ -207,7 +207,7 @@ export function KadroFormu({ kayit }: { kayit: KadroUyesi | null }) {
         <Onay ad="yayinda" etiket="Sitede göster" ipucu="İşaretli değilse sitede görünmez." isaretli={kayit?.yayinda ?? true} />
         <div className="flex flex-wrap items-center gap-3 border-t border-cizgi pt-5">
           <Kaydet bekliyor={bekliyor} metin={kayit ? "Değişiklikleri kaydet" : "Kişi ekle"} />
-          <Link href="/yonetim/kadro" className="dugme dugme-cizgi">
+          <Link href="/kurumyetkilipaneli/kadro" className="dugme dugme-cizgi">
             Vazgeç
           </Link>
         </div>

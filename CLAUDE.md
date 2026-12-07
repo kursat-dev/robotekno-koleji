@@ -47,7 +47,7 @@ Veliler çoğunlukla telefondan girecek; mobil görünüm önceliklidir.
 
 ## Teknik yapı
 
-- **Çatı:** Next.js, tek proje. Yönetici paneli `/yonetim` altında.
+- **Çatı:** Next.js, tek proje. Yönetici paneli `/kurumyetkilipaneli` altında.
 - **Barındırma:** Vercel. Alan adı (roboteknokoleji.com) Vercel'e bağlanacak.
 - **Kod deposu:** GitHub.
 - **Veritabanı:** Postgres, ücretsiz katman (Neon ya da Supabase). Drizzle ORM. Tablolar: `icerikler` (haber, duyuru, etkinlik, başarı tek tabloda; `tur` sütunu ayırır), `kadro`, `basvurular`, `yoneticiler`, `oturumlar`, `hiz_sinirlari`.
@@ -83,7 +83,7 @@ Başvuru formları öğrenci ve veli kişisel verisi toplar. Formlarda aydınlat
 
 ## Mevcut durum ve komutlar
 
-İlk sürüm yazıldı (Aralık 2026): ziyaretçi sitesi, başvuru formları ve `/yonetim` paneli yerelde çalışıyor. Henüz yayına alınmadı; Git deposu, Neon, Vercel Blob ve Vercel kurulumu bekliyor.
+İlk sürüm yazıldı (Aralık 2026): ziyaretçi sitesi, başvuru formları ve `/kurumyetkilipaneli` paneli yerelde çalışıyor. Henüz yayına alınmadı; Git deposu, Neon, Vercel Blob ve Vercel kurulumu bekliyor.
 
 - `npm run dev` — yerelde çalıştırır. `DATABASE_URL` yoksa gömülü Postgres (PGlite, `.veri/` klasörü) kullanılır; kurulum gerekmez.
 - `npm run yonetici -- eposta "Ad Soyad"` — yönetici oluşturur / şifre sıfırlar (yerelde sunucu kapalıyken).
@@ -100,3 +100,7 @@ Kararlar:
 - Görseller: üretimde Vercel Blob, yerelde `public/yuklemeler/`. Tür, dosyanın ilk baytlarından doğrulanır; en çok 4 MB.
 - Bot koruması: tuzak alan + imzalı zaman damgası + IP başına hız sınırı. Gerekirse Turnstile eklenebilir.
 - `referans/` depoya girmez (`.gitignore`).
+- Panel adresi bilerek tahmin edilmesi zor seçildi (`/kurumyetkilipaneli`); sitede hiçbir yerden bağlantı verilmez, `robots.txt` içinde anılmaz. Asıl koruma yine giriştir.
+- Renkler: ağırlıklı beyaz; koyu ton lacivert (`murekkep`), vurgu turuncu. Animasyonlar CSS ile yapılır; `[data-belir]` öğelerini `src/components/Animasyonlar.tsx` görünür olunca işaretler.
+- Sırlar yalnızca `.env.local` içinde durur; `.env.ornek` depoya giren boş şablondur.
+- Vercel Blob deposu **public** olmalı (site görselleri herkese açık).

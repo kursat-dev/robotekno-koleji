@@ -34,7 +34,7 @@ export default async function DetaySayfasi({ params }: Girdi) {
   return (
     <>
       <article className="rounded-panel bg-white px-5 pt-10 pb-14 sm:px-10 sm:pt-14 sm:pb-20">
-        <div className="mx-auto max-w-3xl">
+        <div className="giris mx-auto max-w-3xl">
           <Link href={`/${t.yol}`} className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ikincil hover:text-murekkep">
             <Simge ad="ok" boyut={15} className="rotate-180" /> {t.cogul}
           </Link>

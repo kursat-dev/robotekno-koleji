@@ -6,8 +6,8 @@ export function proxy(istek: NextRequest) {
 
   // İlk süzgeç: oturum çerezi yoksa yönetim sayfalarına hiç girilmez.
   // Asıl yetki denetimi her sayfada ve her sunucu eyleminde ayrıca yapılır.
-  if (yol.startsWith("/yonetim") && yol !== "/yonetim/giris" && !istek.cookies.has(CEREZ)) {
-    return NextResponse.redirect(new URL("/yonetim/giris", istek.url));
+  if (yol.startsWith("/kurumyetkilipaneli") && yol !== "/kurumyetkilipaneli/giris" && !istek.cookies.has(CEREZ)) {
+    return NextResponse.redirect(new URL("/kurumyetkilipaneli/giris", istek.url));
   }
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
@@ -39,7 +39,7 @@ export function proxy(istek: NextRequest) {
   yanit.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), browsing-topics=()");
   yanit.headers.set("Cross-Origin-Opener-Policy", "same-origin");
   if (!gelistirme) yanit.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
-  if (yol.startsWith("/yonetim")) {
+  if (yol.startsWith("/kurumyetkilipaneli")) {
     yanit.headers.set("Cache-Control", "no-store");
     yanit.headers.set("X-Robots-Tag", "noindex, nofollow");
   }

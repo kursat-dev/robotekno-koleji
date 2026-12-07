@@ -5,7 +5,7 @@
   --color-yuzey: #ffffff;
   --color-yumusak: #f4f4f5;
   --color-cizgi: #e8e8eb;
-  --color-murekkep: #171717;
+  --color-murekkep: #0e1c33;
   --color-ikincil: #5f5f66;
   --color-soluk: #9a9aa1;
   --color-vurgu: #ff5a2b;
@@ -91,7 +91,7 @@
     color: #fff;
   }
   .dugme-koyu:hover {
-    background: #000;
+    background: var(--color-vurgu);
   }
   .dugme-acik {
     background: #fff;
@@ -178,7 +178,186 @@
   }
 }
 
+/* ---------- Animasyonlar ---------- */
+
+/* Kaydırınca belirme: src/components/Animasyonlar.tsx görünür olan öğeye .gorundu ekler. */
+[data-belir] {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--g, 0) * 90ms);
+}
+[data-belir].gorundu {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* Sözcük sözcük netleşen başlıklar (Lerova'daki etki). */
+[data-belir="sozcuk"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+[data-belir="sozcuk"] .s {
+  display: inline-block;
+  opacity: 0.12;
+  filter: blur(9px);
+  transform: translateY(0.18em);
+  transition:
+    opacity 0.7s ease,
+    filter 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 38ms);
+}
+[data-belir="sozcuk"].gorundu .s {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Sayfa açılışı (hero). */
+@keyframes yuksel {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+    filter: blur(10px);
+  }
+}
+@keyframes satir {
+  from {
+    transform: translateY(105%);
+  }
+}
+.giris {
+  animation: yuksel 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--g, 0) * 110ms);
+}
+.maske {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.maske > span {
+  display: block;
+  animation: satir 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--g, 0) * 110ms);
+}
+
+/* Kayan şerit. */
+@keyframes kay {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.kayan {
+  display: flex;
+  width: max-content;
+  animation: kay 38s linear infinite;
+}
+.kayan:hover {
+  animation-play-state: paused;
+}
+.kenar-solgun {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Süzülen kartlar ve dönen halkalar. */
+@keyframes suzul {
+  50% {
+    transform: translateY(-14px) rotate(var(--r, 0deg));
+  }
+}
+.suzulen {
+  transform: rotate(var(--r, 0deg));
+  animation: suzul 7s ease-in-out infinite;
+  animation-delay: calc(var(--g, 0) * -1.7s);
+}
+@keyframes don {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.donen {
+  animation: don 60s linear infinite;
+}
+@keyframes nabiz {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 90 43 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgb(255 90 43 / 0);
+  }
+}
+.nabiz {
+  animation: nabiz 2.4s ease-out infinite;
+}
+
+/* Kart üzerine gelince. */
+.kalkan {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.5s;
+}
+.kalkan:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-yuksek);
+}
+.ok-daire {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 100px;
+  background: #fff;
+  color: var(--color-murekkep);
+  flex-shrink: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.3s,
+    color 0.3s;
+}
+.group:hover .ok-daire {
+  transform: rotate(45deg);
+  background: var(--color-vurgu);
+  color: #fff;
+}
+
+/* SSS açılışı (destekleyen tarayıcılarda yumuşak). */
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.4s ease,
+    content-visibility 0.4s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+:root {
+  interpolate-size: allow-keywords;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-belir],
+  [data-belir="sozcuk"] .s {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .kayan,
+  .suzulen,
+  .donen,
+  .nabiz,
+  .giris,
+  .maske > span {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

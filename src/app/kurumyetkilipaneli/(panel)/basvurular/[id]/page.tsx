@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
-import { basvuruDurumu, basvuruSil } from "@/app/yonetim/eylemler";
+import { basvuruDurumu, basvuruSil } from "@/app/kurumyetkilipaneli/eylemler";
 import { SilDugmesi } from "@/components/yonetim/Formlar";
 import { PanelBasligi } from "@/components/yonetim/Ortak";
 import { vt, schema } from "@/db";
@@ -28,7 +28,7 @@ export default async function BasvuruDetayi({ params }: { params: Promise<{ id: 
 
   return (
     <div className="max-w-3xl">
-      <Link href="/yonetim/basvurular" className="text-[14px] text-ikincil underline underline-offset-2">
+      <Link href="/kurumyetkilipaneli/basvurular" className="text-[14px] text-ikincil underline underline-offset-2">
         ← Başvurular
       </Link>
       <div className="mt-4">

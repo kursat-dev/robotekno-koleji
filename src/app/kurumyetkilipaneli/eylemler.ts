@@ -41,12 +41,12 @@ export async function girisYap(_: Durum, form: FormData): Promise<Durum> {
 
   await hizSiniriSifirla(`giris:hesap:${eposta}`);
   await oturumAc(y.id);
-  redirect("/yonetim");
+  redirect("/kurumyetkilipaneli");
 }
 
 export async function cikisYap(): Promise<void> {
   await oturumKapat();
-  redirect("/yonetim/giris");
+  redirect("/kurumyetkilipaneli/giris");
 }
 
 export async function sifreDegistir(_: Durum, form: FormData): Promise<Durum> {
@@ -151,7 +151,7 @@ export async function icerikKaydet(tur: string, id: number | null, _: Durum, for
     if (sonuc.length === 0) return { hata: "Kayıt bulunamadı." };
   }
   revalidatePath("/", "layout");
-  redirect(`/yonetim/icerik/${TURLER[tur].yol}?kaydedildi=1`);
+  redirect(`/kurumyetkilipaneli/icerik/${TURLER[tur].yol}?kaydedildi=1`);
 }
 
 export async function icerikSil(tur: string, id: number): Promise<void> {
@@ -160,7 +160,7 @@ export async function icerikSil(tur: string, id: number): Promise<void> {
   const db = await vt();
   await db.delete(icerikler).where(and(eq(icerikler.id, id), eq(icerikler.tur, tur)));
   revalidatePath("/", "layout");
-  redirect(`/yonetim/icerik/${TURLER[tur].yol}?silindi=1`);
+  redirect(`/kurumyetkilipaneli/icerik/${TURLER[tur].yol}?silindi=1`);
 }
 
 /* ---------- Kadro ---------- */
@@ -190,7 +190,7 @@ export async function kadroKaydet(id: number | null, _: Durum, form: FormData): 
   if (id === null) await db.insert(kadro).values(deger);
   else await db.update(kadro).set(deger).where(eq(kadro.id, id));
   revalidatePath("/", "layout");
-  redirect("/yonetim/kadro?kaydedildi=1");
+  redirect("/kurumyetkilipaneli/kadro?kaydedildi=1");
 }
 
 export async function kadroSil(id: number): Promise<void> {
@@ -198,7 +198,7 @@ export async function kadroSil(id: number): Promise<void> {
   const db = await vt();
   await db.delete(kadro).where(eq(kadro.id, id));
   revalidatePath("/", "layout");
-  redirect("/yonetim/kadro?silindi=1");
+  redirect("/kurumyetkilipaneli/kadro?silindi=1");
 }
 
 /* ---------- Başvurular ---------- */
@@ -208,13 +208,13 @@ export async function basvuruDurumu(id: number, durum: string): Promise<void> {
   if (!(durum in DURUMLAR)) return;
   const db = await vt();
   await db.update(basvurular).set({ durum }).where(eq(basvurular.id, id));
-  revalidatePath("/yonetim", "layout");
+  revalidatePath("/kurumyetkilipaneli", "layout");
 }
 
 export async function basvuruSil(id: number): Promise<void> {
   await yoneticiGerekli();
   const db = await vt();
   await db.delete(basvurular).where(eq(basvurular.id, id));
-  revalidatePath("/yonetim", "layout");
-  redirect("/yonetim/basvurular?silindi=1");
+  revalidatePath("/kurumyetkilipaneli", "layout");
+  redirect("/kurumyetkilipaneli/basvurular?silindi=1");
 }

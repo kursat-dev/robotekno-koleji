@@ -23,7 +23,7 @@ export default async function GenelBakis() {
       <h2 className="etiket mb-3">Hızlı ekle</h2>
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         {TUR_LISTESI.map((t) => (
-          <Link key={t} href={`/yonetim/icerik/${TURLER[t].yol}/yeni`} className="group rounded-2xl border border-cizgi p-4 transition-colors hover:border-murekkep">
+          <Link key={t} href={`/kurumyetkilipaneli/icerik/${TURLER[t].yol}/yeni`} className="group rounded-2xl border border-cizgi p-4 transition-colors hover:border-murekkep">
             <span className="text-[13.5px] text-soluk">{adet(t)} kayıt</span>
             <span className="mt-6 block text-[18px] font-medium tracking-[-0.035em]">+ {TURLER[t].tekil} ekle</span>
           </Link>
@@ -34,7 +34,7 @@ export default async function GenelBakis() {
         <h2 className="etiket">
           Son başvurular {yeni > 0 && <span className="ml-1 rounded-full bg-vurgu px-2 py-0.5 text-white normal-case">{yeni} yeni</span>}
         </h2>
-        <Link href="/yonetim/basvurular" className="text-[14px] font-medium underline underline-offset-2">
+        <Link href="/kurumyetkilipaneli/basvurular" className="text-[14px] font-medium underline underline-offset-2">
           Tümünü gör
         </Link>
       </div>
@@ -44,7 +44,7 @@ export default async function GenelBakis() {
         <ul className="divide-y divide-cizgi rounded-2xl border border-cizgi">
           {sonBasvurular.map((b) => (
             <li key={b.id}>
-              <Link href={`/yonetim/basvurular/${b.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5 hover:bg-yumusak">
+              <Link href={`/kurumyetkilipaneli/basvurular/${b.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5 hover:bg-yumusak">
                 <span className="min-w-0">
                   <span className="block truncate text-[15.5px] font-medium">{b.ogrenciAd}</span>
                   <span className="block text-[13.5px] text-ikincil">

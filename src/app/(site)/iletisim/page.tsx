@@ -12,7 +12,7 @@ export default function IletisimSayfasi() {
     <>
       <SayfaBasligi etiket="iletişim" baslik="Bize ulaşın" aciklama="Sorularınız için arayın, yazın ya da okulumuza gelin." />
       <Bolum>
-        <div className="grid gap-3 lg:grid-cols-[1fr_1.5fr]">
+        <div className="grid gap-3 lg:grid-cols-[1fr_1.5fr]" data-belir>
           <div className="flex flex-col gap-2">
             <a href={`tel:${SITE.telefonBaglanti}`} className="group rounded-kart bg-yumusak p-6 transition-colors hover:bg-cerceve">
               <p className="etiket flex items-center gap-2">
@@ -34,6 +34,19 @@ export default function IletisimSayfasi() {
               <a href={yolTarifi} target="_blank" rel="noopener noreferrer" className="dugme dugme-koyu mt-5">
                 Yol tarifi al <Simge ad="capraz" boyut={16} />
               </a>
+            </div>
+            <div className="rounded-kart bg-yumusak p-6">
+              <p className="etiket flex items-center gap-2">
+                <Simge ad="takvim" boyut={15} /> Çalışma saatleri
+              </p>
+              <dl className="mt-5 space-y-2 text-[16px]">
+                {SITE.calismaSaatleri.map((c) => (
+                  <div key={c.gun} className="flex justify-between gap-4">
+                    <dt className="text-ikincil">{c.gun}</dt>
+                    <dd className="font-medium">{c.saat}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="dugme dugme-cizgi !px-2">

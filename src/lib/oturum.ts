@@ -58,6 +58,6 @@ export const yonetici = cache(async () => {
 /** Yönetim sayfaları ve eylemleri için: oturum yoksa giriş sayfasına yollar. */
 export async function yoneticiGerekli() {
   const y = await yonetici();
-  if (!y) redirect("/yonetim/giris");
+  if (!y) redirect("/kurumyetkilipaneli/giris");
   return y;
 }

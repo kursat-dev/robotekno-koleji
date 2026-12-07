@@ -26,7 +26,13 @@ export const viewport: Viewport = { themeColor: "#eeeef0", width: "device-width"
 export default function KokDuzen({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr" className={`${manrope.variable} ${bodoni.variable} antialiased`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {/* JavaScript kapalıysa kaydırma animasyonları içeriği gizlemesin. */}
+        <noscript>
+          <style>{`[data-belir],[data-belir] .s{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { and, count, eq } from "drizzle-orm";
-import { cikisYap } from "@/app/yonetim/eylemler";
+import { cikisYap } from "@/app/kurumyetkilipaneli/eylemler";
 import { Marka } from "@/components/Marka";
 import { PanelMenu } from "@/components/yonetim/PanelMenu";
 import { vt, schema } from "@/db";
@@ -16,11 +16,11 @@ export default async function PanelDuzeni({ children }: { children: React.ReactN
   const [{ n: yeni }] = await db.select({ n: count() }).from(schema.basvurular).where(and(eq(schema.basvurular.durum, "yeni")));
 
   const ogeler = [
-    { ad: "Genel bakış", yol: "/yonetim" },
-    ...TUR_LISTESI.map((t) => ({ ad: TURLER[t].cogul, yol: `/yonetim/icerik/${TURLER[t].yol}` })),
-    { ad: "Kadro", yol: "/yonetim/kadro" },
-    { ad: "Başvurular", yol: "/yonetim/basvurular", rozet: yeni },
-    { ad: "Hesabım", yol: "/yonetim/hesap" },
+    { ad: "Genel bakış", yol: "/kurumyetkilipaneli" },
+    ...TUR_LISTESI.map((t) => ({ ad: TURLER[t].cogul, yol: `/kurumyetkilipaneli/icerik/${TURLER[t].yol}` })),
+    { ad: "Kadro", yol: "/kurumyetkilipaneli/kadro" },
+    { ad: "Başvurular", yol: "/kurumyetkilipaneli/basvurular", rozet: yeni },
+    { ad: "Hesabım", yol: "/kurumyetkilipaneli/hesap" },
   ];
 
   return (

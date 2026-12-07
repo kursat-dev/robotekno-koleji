@@ -20,7 +20,7 @@ export default async function IcerikListesi({ params, searchParams }: Girdi) {
 
   return (
     <>
-      <PanelBasligi baslik={t.cogul} aciklama={`${liste.length} kayıt`} eylem={{ ad: `${t.tekil} ekle`, yol: `/yonetim/icerik/${t.yol}/yeni` }} />
+      <PanelBasligi baslik={t.cogul} aciklama={`${liste.length} kayıt`} eylem={{ ad: `${t.tekil} ekle`, yol: `/kurumyetkilipaneli/icerik/${t.yol}/yeni` }} />
       <Bildirim p={await searchParams} />
       {liste.length === 0 ? (
         <Bos>Henüz {t.tekil.toLocaleLowerCase("tr-TR")} eklenmedi. Sağ üstteki düğmeyle ilkini ekleyebilirsiniz.</Bos>
@@ -28,7 +28,7 @@ export default async function IcerikListesi({ params, searchParams }: Girdi) {
         <ul className="divide-y divide-cizgi rounded-2xl border border-cizgi">
           {liste.map((i) => (
             <li key={i.id}>
-              <Link href={`/yonetim/icerik/${t.yol}/${i.id}`} className="flex items-center gap-4 px-3 py-3 hover:bg-yumusak sm:px-4">
+              <Link href={`/kurumyetkilipaneli/icerik/${t.yol}/${i.id}`} className="flex items-center gap-4 px-3 py-3 hover:bg-yumusak sm:px-4">
                 {tur !== "duyuru" && (
                   <span className="relative hidden size-14 shrink-0 overflow-hidden rounded-xl bg-yumusak sm:block">
                     {i.gorsel && <Image src={i.gorsel} alt="" fill sizes="56px" className="object-cover" />}

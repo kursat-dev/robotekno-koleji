@@ -11,7 +11,7 @@ export default async function KadroListesi({ searchParams }: { searchParams: Pro
   const liste = await db.select().from(schema.kadro).orderBy(asc(schema.kadro.sira), asc(schema.kadro.id));
   return (
     <>
-      <PanelBasligi baslik="Kadro" aciklama={`${liste.length} kişi`} eylem={{ ad: "Kişi ekle", yol: "/yonetim/kadro/yeni" }} />
+      <PanelBasligi baslik="Kadro" aciklama={`${liste.length} kişi`} eylem={{ ad: "Kişi ekle", yol: "/kurumyetkilipaneli/kadro/yeni" }} />
       <Bildirim p={await searchParams} />
       {liste.length === 0 ? (
         <Bos>Henüz kimse eklenmedi.</Bos>
@@ -19,7 +19,7 @@ export default async function KadroListesi({ searchParams }: { searchParams: Pro
         <ul className="divide-y divide-cizgi rounded-2xl border border-cizgi">
           {liste.map((k) => (
             <li key={k.id}>
-              <Link href={`/yonetim/kadro/${k.id}`} className="flex items-center gap-4 px-3 py-3 hover:bg-yumusak sm:px-4">
+              <Link href={`/kurumyetkilipaneli/kadro/${k.id}`} className="flex items-center gap-4 px-3 py-3 hover:bg-yumusak sm:px-4">
                 <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-yumusak">
                   {k.gorsel && <Image src={k.gorsel} alt="" fill sizes="48px" className="object-cover" />}
                 </span>

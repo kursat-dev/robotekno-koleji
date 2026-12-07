@@ -7,7 +7,7 @@ import { yonetici } from "@/lib/oturum";
 export const metadata: Metadata = { title: "Yönetim Girişi", robots: { index: false, follow: false } };
 
 export default async function GirisSayfasi() {
-  if (await yonetici()) redirect("/yonetim");
+  if (await yonetici()) redirect("/kurumyetkilipaneli");
   return (
     <div className="grid min-h-dvh place-items-center p-4">
       <div className="w-full max-w-[400px] rounded-panel bg-white p-7 shadow-kart sm:p-9">

@@ -1,3 +1,4 @@
+import { Animasyonlar } from "@/components/Animasyonlar";
 import { AltBilgi } from "@/components/AltBilgi";
 import { UstMenu } from "@/components/UstMenu";
 
@@ -12,6 +13,7 @@ export default function SiteDuzeni({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <AltBilgi />
+      <Animasyonlar />
     </div>
   );
 }
