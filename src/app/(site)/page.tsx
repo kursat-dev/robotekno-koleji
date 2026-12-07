@@ -60,13 +60,21 @@ export default async function AnaSayfa() {
               </div>
               <p className="mt-3 text-[14.5px] leading-[1.45] text-ikincil">Modern laboratuvarlar ve inovasyon temelli atölye çalışmaları.</p>
             </div>
-            {ISTATISTIKLER.map((s, n) => (
-              <div key={s.etiket} className="giris flex items-center gap-3 rounded-kart bg-white px-5 py-4 text-murekkep" style={gecikme(9 + n)}>
-                <span className="rounded-full bg-murekkep px-2 py-0.5 text-[11.5px] font-medium text-white">{String(n + 2).padStart(2, "0")}</span>
-                <span className="text-[22px] font-medium tracking-[-0.04em]">{s.deger}</span>
-                <span className={`text-[13.5px] leading-tight ${s.yerTutucu ? "text-soluk italic" : "text-ikincil"}`}>{s.etiket}</span>
-              </div>
-            ))}
+            {ISTATISTIKLER.length > 0
+              ? ISTATISTIKLER.slice(0, 3).map((s, n) => (
+                  <div key={s.etiket} className="giris flex items-center gap-3 rounded-kart bg-white px-5 py-4 text-murekkep" style={gecikme(9 + n)}>
+                    <span className="rounded-full bg-murekkep px-2 py-0.5 text-[11.5px] font-medium text-white">{String(n + 2).padStart(2, "0")}</span>
+                    <span className="text-[22px] font-medium tracking-[-0.04em]">{s.deger}</span>
+                    <span className="text-[13.5px] leading-tight text-ikincil">{s.etiket}</span>
+                  </div>
+                ))
+              : OZELLIKLER.slice(1, 4).map((o, n) => (
+                  <div key={o.baslik} className="giris flex items-center gap-3 rounded-kart bg-white px-5 py-4 text-murekkep" style={gecikme(9 + n)}>
+                    <span className="rounded-full bg-murekkep px-2 py-0.5 text-[11.5px] font-medium text-white">{String(n + 2).padStart(2, "0")}</span>
+                    <span className="text-[17px] font-medium tracking-[-0.035em]">{o.baslik}</span>
+                    <Simge ad="arti" boyut={16} className="ml-auto text-soluk" />
+                  </div>
+                ))}
           </div>
         </div>
       </section>

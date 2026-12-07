@@ -37,12 +37,11 @@ export const MENU = [
 /** Başvuru formlarında seçilebilen sınıflar. */
 export const BASVURU_SINIFLARI = ["8. sınıf", "9. sınıf", "10. sınıf"] as const;
 
-/** Ana sayfa istatistik satırı. Gerçek sayılar okuldan gelecek. */
-export const ISTATISTIKLER: { deger: string; etiket: string; yerTutucu?: boolean }[] = [
-  { deger: "—", etiket: "Öğrenci sayısı (eklenecek)", yerTutucu: true },
-  { deger: "—", etiket: "Yarışma derecesi (eklenecek)", yerTutucu: true },
-  { deger: "—", etiket: "Atölye ve laboratuvar (eklenecek)", yerTutucu: true },
-];
+/**
+ * Ana sayfa hero'sundaki sayılar (ör. { deger: "450+", etiket: "Öğrenci" }).
+ * Gerçek sayılar gelene kadar boş; boşken hero'da okulun öne çıkan yönleri gösterilir.
+ */
+export const ISTATISTIKLER: { deger: string; etiket: string }[] = [];
 
 /** Hero altındaki kayan şerit: okulun eğitim alanları (mevcut sitenin "Hakkımızda" sayfasından). */
 export const ALANLAR = ["Robotik Kodlama", "Yazılım Geliştirme", "Yapay Zekâ Uygulamaları", "Elektrik-Elektronik", "İnovasyon Atölyeleri", "Kariyer Günleri"];

@@ -2,34 +2,103 @@ import type { Metadata } from "next";
 import { Bolum, SayfaBasligi } from "@/components/Parcalar";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "KVKK Aydınlatma Metni" };
+export const metadata: Metadata = { title: "KVKK Aydınlatma Metni", description: "Kişisel verilerin işlenmesine ilişkin aydınlatma metni." };
 
-// YER TUTUCU: Asıl aydınlatma ve açık rıza metinleri okuldan gelince bu sayfaya konacak.
+// Bu metin sitenin gerçekte topladığı verilere göre hazırlanmış bir taslaktır; okulun hukuk danışmanınca gözden geçirilmelidir.
+const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = [
+  {
+    baslik: "1. Veri sorumlusu",
+    paragraflar: [
+      `6698 sayılı Kişisel Verilerin Korunması Kanunu (“Kanun”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla ${SITE.ad} (“Okul”) tarafından aşağıda açıklanan kapsamda işlenmektedir.`,
+      `Adres: ${SITE.adres}`,
+    ],
+  },
+  {
+    baslik: "2. İşlenen kişisel veriler",
+    paragraflar: ["Bu sitedeki Erken Kayıt ve Bursluluk Sınavı başvuru formları aracılığıyla yalnızca aşağıdaki veriler toplanır:"],
+    liste: [
+      "Öğrenciye ait: ad soyad, sınıf, hâlen öğrenim gördüğü okul (isteğe bağlı)",
+      "Veliye ait: ad soyad, cep telefonu numarası, e-posta adresi (isteğe bağlı)",
+      "Formda “eklemek istedikleriniz” alanına kendi isteğinizle yazdığınız bilgiler",
+      "Başvurunun yapıldığı tarih ve saat ile açık rıza onayının verildiği zaman",
+    ],
+  },
+  {
+    baslik: "3. İşleme amaçları",
+    paragraflar: ["Kişisel verileriniz yalnızca şu amaçlarla işlenir:"],
+    liste: [
+      "Erken kayıt ve bursluluk sınavı başvurularının alınması ve değerlendirilmesi",
+      "Başvuruyla ilgili olarak veliyle iletişime geçilmesi; sınav, görüşme ve kayıt süreçleri hakkında bilgi verilmesi",
+      "Başvuru kayıtlarının tutulması ve yasal yükümlülüklerin yerine getirilmesi",
+    ],
+  },
+  {
+    baslik: "4. Toplama yöntemi ve hukuki sebep",
+    paragraflar: [
+      "Verileriniz, bu sitedeki başvuru formlarını doldurup göndermeniz yoluyla elektronik ortamda toplanır.",
+      "Veriler; Kanun’un 5. maddesinin 1. fıkrası uyarınca formda verdiğiniz açık rızaya ve 2. fıkrası uyarınca bir sözleşmenin kurulmasıyla doğrudan doğruya ilgili olması ile Okul’un meşru menfaati hukuki sebeplerine dayanılarak işlenir. 18 yaşından küçük öğrencilere ait veriler, velisinin onayıyla işlenir.",
+    ],
+  },
+  {
+    baslik: "5. Aktarım",
+    paragraflar: [
+      "Kişisel verileriniz üçüncü kişilerle pazarlama amacıyla paylaşılmaz, satılmaz. Veriler, sitenin barındırma ve veritabanı hizmetini sağlayan hizmet sağlayıcıların sunucularında saklanır; bu sunucular yurt dışında bulunabilir. Veriler ayrıca yalnızca yasal bir zorunluluk bulunması hâlinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir.",
+    ],
+  },
+  {
+    baslik: "6. Saklama süresi",
+    paragraflar: [
+      "Başvuru verileri, başvurunun sonuçlandırılması için gereken süre boyunca ve her hâlde ilgili eğitim-öğretim yılının sonuna kadar saklanır; kayıtla sonuçlanmayan başvurulara ait veriler bu sürenin sonunda silinir. Talebiniz hâlinde verileriniz daha önce de silinir.",
+    ],
+  },
+  {
+    baslik: "7. Haklarınız",
+    paragraflar: ["Kanun’un 11. maddesi uyarınca Okul’a başvurarak:"],
+    liste: [
+      "Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme",
+      "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme",
+      "Verilerin aktarıldığı üçüncü kişileri bilme",
+      "Eksik ya da yanlış işlenmiş verilerin düzeltilmesini isteme",
+      "Kanun’da öngörülen şartlar çerçevesinde verilerin silinmesini ya da yok edilmesini isteme",
+      "Verdiğiniz açık rızayı dilediğiniz zaman geri alma",
+      "Verilerin kanuna aykırı işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme",
+    ],
+  },
+];
+
 export default function KvkkSayfasi() {
   return (
     <>
-      <SayfaBasligi etiket="kişisel veriler" baslik="KVKK Aydınlatma Metni" />
+      <SayfaBasligi etiket="Kişisel veriler" baslik="KVKK Aydınlatma Metni" aciklama="Başvuru formlarında paylaştığınız bilgileri nasıl kullandığımızı buradan okuyabilirsiniz." />
       <Bolum>
-        <div className="mx-auto max-w-3xl space-y-5 text-[17px] leading-[1.7] text-[#2b2b2d]">
-          <p className="rounded-2xl border border-dashed border-vurgu bg-[#fff4f0] px-5 py-4 text-[15px] text-[#8a2c10]">
-            <strong>Yer tutucu metin.</strong> Okulun onayladığı 6698 sayılı Kanun kapsamındaki aydınlatma metni ve açık rıza metni buraya eklenecektir.
-            Aşağıdaki başlıklar yalnızca sayfanın düzenini göstermek içindir.
-          </p>
-          <h2 className="pt-4 text-[26px] tracking-[-0.045em] text-murekkep">Veri sorumlusu</h2>
-          <p>{SITE.ad} — {SITE.adres}</p>
-          <h2 className="pt-4 text-[26px] tracking-[-0.045em] text-murekkep">Toplanan veriler ve amaç</h2>
-          <p>
-            Başvuru formlarında öğrencinin adı soyadı, sınıfı ve okulu ile velinin adı soyadı, telefon numarası ve (isteğe bağlı) e-posta adresi
-            toplanır. Bu veriler yalnızca başvurunun değerlendirilmesi ve veliyle iletişime geçilmesi amacıyla kullanılır. [Metin okuldan gelecek.]
-          </p>
-          <h2 className="pt-4 text-[26px] tracking-[-0.045em] text-murekkep">Haklarınız ve başvuru</h2>
-          <p>
-            Kanun’un 11. maddesindeki haklarınız ve verilerinizin silinmesi talebi için{" "}
-            <a href={`mailto:${SITE.eposta}`} className="underline underline-offset-2">
-              {SITE.eposta}
-            </a>{" "}
-            adresine yazabilirsiniz. [Metin okuldan gelecek.]
-          </p>
+        <div className="mx-auto max-w-3xl text-[16.5px] leading-[1.7] text-[#2b2f3a]">
+          {BOLUMLER.map((b) => (
+            <section key={b.baslik} className="mb-10" data-belir>
+              <h2 className="mb-3 text-[24px] tracking-[-0.045em] text-murekkep sm:text-[26px]">{b.baslik}</h2>
+              {b.paragraflar.map((p) => (
+                <p key={p} className="mb-3">
+                  {p}
+                </p>
+              ))}
+              {b.liste && (
+                <ul className="mt-1 list-disc space-y-1.5 pl-5 marker:text-vurgu">
+                  {b.liste.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+          <section data-belir className="rounded-kart bg-yumusak p-6">
+            <h2 className="mb-2 text-[22px] tracking-[-0.045em] text-murekkep">Başvuru</h2>
+            <p>
+              Haklarınıza ilişkin taleplerinizi{" "}
+              <a href={`mailto:${SITE.eposta}`} className="font-medium underline underline-offset-2">
+                {SITE.eposta}
+              </a>{" "}
+              adresine e-posta göndererek ya da yukarıdaki adrese yazılı olarak iletebilirsiniz. Talebiniz en geç otuz gün içinde yanıtlanır.
+            </p>
+          </section>
         </div>
       </Bolum>
     </>
