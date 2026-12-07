@@ -257,8 +257,9 @@ export default async function AnaSayfa() {
 
       {/* ---------- Büyük marka yazısı ---------- */}
       <section className="overflow-hidden rounded-panel bg-white px-5 pt-16 pb-16 sm:px-10 sm:pt-24 sm:pb-24">
-        <div className="relative mx-auto max-w-[1180px]">
-          <p data-belir aria-hidden="true" className="text-center font-serif text-[25vw] leading-[0.85] tracking-[-0.03em] text-murekkep select-none lg:text-[300px]">
+        <div className="@container relative mx-auto max-w-[1180px]">
+          {/* Yazı boyutu kapsayıcının genişliğine bağlıdır (cqw); böylece her ekranda tam sığar ve ortada kalır. */}
+          <p data-belir aria-hidden="true" className="text-center text-[22cqw] leading-[0.9] font-semibold tracking-[-0.075em] whitespace-nowrap text-murekkep select-none">
             robotekno
           </p>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
