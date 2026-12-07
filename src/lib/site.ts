@@ -49,6 +49,19 @@ export const ISTATISTIKLER: { deger: string; etiket: string }[] = [];
 /** Hero altındaki kayan şerit: okulun eğitim alanları (mevcut sitenin "Hakkımızda" sayfasından). */
 export const ALANLAR = ["Robotik Kodlama", "Yazılım Geliştirme", "Yapay Zekâ Uygulamaları", "Elektrik-Elektronik", "İnovasyon Atölyeleri", "Kariyer Günleri"];
 
+/**
+ * Ana sayfadaki "programlar" şeridi (başlıklar okulun mevcut sitesinden).
+ * `gorsel` verilirse (ör. "/marka/girisimcilik.jpg") kartın zemininde fotoğraf gösterilir.
+ */
+export const PROGRAMLAR: { baslik: string; simge: "ampul" | "dil" | "bilim" | "canta" | "oyun" | "deney"; gorsel?: string }[] = [
+  { baslik: "Girişimcilik ve Proje Eğitimi", simge: "ampul" },
+  { baslik: "Etkili Yabancı Dil", simge: "dil" },
+  { baslik: "Bilimsel Projeler", simge: "bilim" },
+  { baslik: "İş Dünyası Birliği", simge: "canta" },
+  { baslik: "Zekâ ve Akıl Oyunları", simge: "oyun" },
+  { baslik: "Laboratuvar Uygulamaları", simge: "deney" },
+];
+
 /** Katılınan yarışmalar / kurumlar şeridi. Boşsa bölüm gösterilmez. */
 export const KURUMLAR: string[] = [];
 

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Cizim } from "@/components/Cizimler";
-import { AcikKart, Bolum, BolumBasligi, BosDurum, DuyuruSatiri, KadroKarti, KoyuKart, Sozcukler, UstEtiket, gecikme } from "@/components/Parcalar";
+import { AcikKart, Bolum, Gorsel, BolumBasligi, BosDurum, DuyuruSatiri, KadroKarti, KoyuKart, Sozcukler, UstEtiket, gecikme } from "@/components/Parcalar";
 import { Simge } from "@/components/Simge";
-import { ALANLAR, GORUSLER, ISTATISTIKLER, KURUMLAR, OZELLIKLER, SITE, SSS } from "@/lib/site";
+import { ALANLAR, GORUSLER, ISTATISTIKLER, KURUMLAR, OZELLIKLER, PROGRAMLAR, SITE, SSS } from "@/lib/site";
 import { etkinlikler, icerikListesi, kadroListesi, oneCikanHaber } from "@/lib/veri";
 
 const KART3 = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
@@ -164,27 +164,37 @@ export default async function AnaSayfa() {
         </div>
       </Bolum>
 
-      {/* ---------- Etkinlikler ---------- */}
+      {/* ---------- Programlar (Lerova kurs kartları) ---------- */}
       <Bolum className="!px-0">
         <div className="px-5 sm:px-10">
-          <BolumBasligi duzen="ortali" etiket="Etkinlikler" baslik="Okulda neler oluyor?" devam="Yaklaşan ve geçmiş etkinliklerimize göz atın." />
+          <BolumBasligi duzen="ortali" etiket="Okulumuzda" baslik="Geleceğe hazırlayan programlar." devam="Derslerin ötesinde, öğrencilerimizi hayata hazırlayan çalışmalar." />
         </div>
-        {etkinlikListesi.length > 0 ? (
-          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:px-10 lg:grid lg:grid-cols-3 lg:overflow-visible">
-            {etkinlikListesi.slice(0, 3).map((e, n) => (
-              <div key={e.id} data-belir style={gecikme(n)} className="w-[84%] shrink-0 snap-center sm:w-[46%] lg:w-auto">
-                <KoyuKart i={e} rozet="Etkinlik" sizes="(min-width: 1024px) 33vw, 84vw" />
+        <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:gap-4 sm:px-10">
+          {PROGRAMLAR.map((pr, n) => (
+            <li key={pr.baslik} data-belir style={gecikme(Math.min(n, 3))} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31.5%]">
+              <div className="group kalkan relative flex aspect-[4/5] min-h-[380px] w-full overflow-hidden rounded-kart bg-gece text-white">
+                <Gorsel src={pr.gorsel ?? null} alt="" sizes="(min-width: 1024px) 32vw, 78vw" className="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0c]/0 via-[#0a0a0c]/25 to-[#0a0a0c]/85" />
+                <span aria-hidden="true" className="absolute top-4 right-6 font-serif text-[88px] leading-none text-white/10 italic">
+                  {String(n + 1).padStart(2, "0")}
+                </span>
+                <div className="relative mt-auto w-full p-6">
+                  <span className="grid size-11 place-items-center rounded-full border border-white/35 bg-white/10 backdrop-blur-sm transition-colors duration-300 group-hover:border-vurgu group-hover:bg-vurgu">
+                    <Simge ad={pr.simge} boyut={20} />
+                  </span>
+                  <h3 className="mt-4 text-[26px] leading-[1.12] tracking-[-0.045em] sm:text-[30px]">{pr.baslik}</h3>
+                  <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4 text-[13px] text-white/75">
+                    <span className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-medium text-murekkep">Program</span>
+                    <span>{`{ ${String(n + 1).padStart(2, "0")} / ${String(PROGRAMLAR.length).padStart(2, "0")} }`}</span>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="px-5 sm:px-10">
-            <BosDurum>Henüz etkinlik eklenmedi.</BosDurum>
-          </div>
-        )}
-        <div className="mt-9 flex justify-center" data-belir>
-          <Link href="/etkinlikler" className="dugme dugme-koyu">
-            Tüm etkinlikler
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex justify-center" data-belir>
+          <Link href="/iletisim" className="dugme dugme-koyu">
+            Bilgi alın
           </Link>
         </div>
       </Bolum>
@@ -287,6 +297,26 @@ export default async function AnaSayfa() {
           </p>
         </div>
       </section>
+
+      {/* ---------- Etkinlikler ---------- */}
+      <Bolum className="!px-0">
+        <div className="px-5 sm:px-10">
+          <BolumBasligi etiket="Etkinlikler" baslik="Okulda neler oluyor?" devam="Yaklaşan ve geçmiş etkinliklerimize göz atın." baglanti={{ ad: "Tüm etkinlikler", yol: "/etkinlikler" }} />
+        </div>
+        {etkinlikListesi.length > 0 ? (
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:px-10 lg:grid lg:grid-cols-3 lg:overflow-visible">
+            {etkinlikListesi.slice(0, 3).map((e, n) => (
+              <div key={e.id} data-belir style={gecikme(n)} className="w-[84%] shrink-0 snap-center sm:w-[46%] lg:w-auto">
+                <KoyuKart i={e} rozet="Etkinlik" sizes="(min-width: 1024px) 33vw, 84vw" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="px-5 sm:px-10">
+            <BosDurum>Henüz etkinlik eklenmedi.</BosDurum>
+          </div>
+        )}
+      </Bolum>
 
       {/* ---------- Kadro ---------- */}
       <Bolum>
