@@ -80,24 +80,31 @@ export const OZELLIKLER: { etiket: string; cizim: "atolye" | "model" | "kariyer"
   },
 ];
 
-/**
- * Sık sorulan sorular. Yanıtlar mevcut sitedeki bilgilere dayanır;
- * yayına almadan önce okul tarafından teyit edilmelidir.
- */
+/** Sık sorulan sorular. İlk dört soru okulun mevcut sitesindeki metinlerdir (yalnızca yazım düzeltildi). */
 export const SSS = [
   {
-    soru: "Okula kabul nasıl yapılıyor?",
+    soru: "Okula alım şartları nelerdir?",
     yanit:
-      "Kabulde taban ya da tavan puan uygulanmaz. LGS puanı dikkate alınır; kabul, veli ve öğrenciyle yapılan görüşme sonucunda belirlenir.",
+      "Okulumuzda devlet liseleri gibi tavan puan ve taban puan sistemi yoktur. LGS puanı tabii ki önemli; ancak öğrenci sınav stresiyle yapamamış ya da yüksek puanlı devlet liselerine girememiş olabilir. Alım, okul yönetiminin veli ve öğrenciyle birlikte gerçekleştireceği sözlü mülakatla yapılır.",
   },
   {
-    soru: "Servis hizmeti var mı?",
-    yanit: "Evet, okulumuzun servis hizmeti bulunmaktadır. Güzergâhlar için okulla iletişime geçebilirsiniz.",
+    soru: "Okula hangi öğrenci profillerini alacaksınız?",
+    yanit:
+      "Okulumuza diğer okullardan farklı olarak teknolojiyi seven, bu alanlarda meraklı, hem akademik hem de teknolojik bilgiye eğilimi olan, öğrenmeyi seven ve öğrendiğini teknolojiyi kullanarak üretmeyi arzulayan nitelikli öğrenciler alınacaktır.",
+  },
+  {
+    soru: "Servis imkânınız var mı?",
+    yanit:
+      "Evet, var. Evden okula, okuldan eve hizmetiyle anlaşmış olduğumuz turizm firmamız güvenilir ve dürüsttür. Öğrencinin güvende olması esas gayemizdir.",
+  },
+  {
+    soru: "Kontenjanınız kaçtır?",
+    yanit: "İlk sene kontenjanımız 300 kişiliktir. Genel kontenjanımız 700 ile 800 kişi aralığındadır.",
   },
   {
     soru: "Bursluluk sınavına nasıl başvurabilirim?",
     yanit:
-      "Bu sitedeki Bursluluk Sınavı formunu doldurmanız yeterlidir. Başvurunuz bize ulaştıktan sonra sınav tarihi ve yeri için sizi ararız.",
+      "8, 9 ve 10. sınıf öğrencileri bu sitedeki Bursluluk Sınavı formunu doldurarak başvurabilir. Başvurunuz bize ulaştıktan sonra sınav tarihi ve yeri için sizi ararız.",
   },
   {
     soru: "Erken kayıt kimler için?",

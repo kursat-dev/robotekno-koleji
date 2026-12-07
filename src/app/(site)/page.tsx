@@ -201,7 +201,7 @@ export default async function AnaSayfa() {
             <div key={a.ad} data-belir style={gecikme(n)}>
               <div aria-hidden="true" className="grid h-[250px] place-items-center overflow-hidden rounded-kart bg-gradient-to-b from-[#e9eaef] via-[#d9dbe3] to-[#b9bdcb] sm:h-[280px]">
                 {a.sahne === "form" && (
-                  <div className="suzulen w-[210px] rounded-2xl bg-white p-4 shadow-yuksek">
+                  <div className="w-[210px] rounded-2xl bg-white p-4 shadow-yuksek">
                     <p className="text-[12.5px] font-medium">Başvuru formu</p>
                     <div className="mt-3 flex items-center gap-2 rounded-lg border border-murekkep bg-yumusak px-3 py-2 text-[11.5px]">
                       <span className="size-1.5 rounded-full bg-vurgu" /> Erken kayıt
@@ -213,8 +213,8 @@ export default async function AnaSayfa() {
                 {a.sahne === "arama" && (
                   <div className="flex w-[230px] flex-col gap-2">
                     <div className="rounded-xl bg-white/55 px-3.5 py-2.5 text-[11.5px] text-ikincil">Başvurunuz alındı ✓</div>
-                    <div className="suzulen flex items-center gap-3 rounded-xl bg-white px-3.5 py-3 shadow-yuksek">
-                      <span className="nabiz grid size-8 place-items-center rounded-full bg-vurgu text-white">
+                    <div className="flex items-center gap-3 rounded-xl bg-white px-3.5 py-3 shadow-yuksek">
+                      <span className="grid size-8 place-items-center rounded-full bg-vurgu text-white">
                         <Simge ad="telefon" boyut={15} />
                       </span>
                       <span>
@@ -226,7 +226,7 @@ export default async function AnaSayfa() {
                   </div>
                 )}
                 {a.sahne === "ziyaret" && (
-                  <div className="suzulen w-[200px] rounded-2xl bg-white p-3 shadow-yuksek" style={gecikme(2)}>
+                  <div className="w-[200px] rounded-2xl bg-white p-3 shadow-yuksek">
                     <div className="flex items-center justify-between px-1 pb-2 text-[12.5px] font-medium">
                       Okul ziyareti <span className="grid size-4 place-items-center rounded-full bg-[#1f9d61] text-white"><Simge ad="tamam" boyut={10} /></span>
                     </div>
