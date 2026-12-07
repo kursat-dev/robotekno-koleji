@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { basvuruGonder, type BasvuruDurumu } from "@/app/(site)/basvuru-eylem";
 import { BASVURU_SINIFLARI, BURSLULUK_SINIFLARI, SINAV_OTURUMLARI } from "@/lib/site";
 import { Simge } from "./Simge";
@@ -53,6 +53,9 @@ function Alan({
 export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit"; damga: string }) {
   const [durum, gonder, bekliyor] = useActionState(basvuruGonder, null);
   const burs = tur === "bursluluk";
+  // İki onay kutusu da işaretlenmeden gönder düğmesi açılmaz.
+  const [onaylar, onayla] = useState({ kvkk: false, iletiIzni: false });
+  const onayTam = onaylar.kvkk && onaylar.iletiIzni;
 
   if (durum?.tamam) {
     return (
@@ -164,7 +167,7 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
 
       <div>
         <label className="flex items-start gap-3 text-[14.5px] leading-[1.5]">
-          <input type="checkbox" name="kvkk" required aria-invalid={Boolean(durum?.alanlar?.kvkk)} className="mt-0.5 size-5 shrink-0 accent-[#171717]" />
+          <input type="checkbox" name="kvkk" required checked={onaylar.kvkk} onChange={(e) => onayla((o) => ({ ...o, kvkk: e.target.checked }))} aria-invalid={Boolean(durum?.alanlar?.kvkk)} className="mt-0.5 size-5 shrink-0 accent-[#171717]" />
           <span>
             <Link href="/kvkk" target="_blank" className="font-medium underline underline-offset-2">
               KVKK Aydınlatma Metni
@@ -177,16 +180,18 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
       </div>
 
       <label className="flex items-start gap-3 text-[14.5px] leading-[1.5]">
-        <input type="checkbox" name="iletiIzni" className="mt-0.5 size-5 shrink-0 accent-[#171717]" />
+        <input type="checkbox" name="iletiIzni" required checked={onaylar.iletiIzni} onChange={(e) => onayla((o) => ({ ...o, iletiIzni: e.target.checked }))} className="mt-0.5 size-5 shrink-0 accent-[#171717]" />
         <span>
           <Link href="/ticari-ileti-izni" target="_blank" className="font-medium underline underline-offset-2">
             Ticari Elektronik İleti İzni Aydınlatma ve Onay Metni
           </Link>
-          ’ni okudum, tarafıma ticari elektronik ileti gönderilmesini onaylıyorum. <span className="text-soluk">(isteğe bağlı)</span>
+          ’ni okudum, tarafıma ticari elektronik ileti gönderilmesini onaylıyorum.
         </span>
       </label>
 
-      <button type="submit" disabled={bekliyor} className="dugme dugme-koyu mt-2 !min-h-[52px] w-full !text-[16px] sm:w-auto sm:self-start sm:!px-10">
+      {!onayTam && <p className="-mb-2 text-[13.5px] text-soluk">Başvuruyu göndermek için iki onay kutusunu da işaretleyin.</p>}
+
+      <button type="submit" disabled={bekliyor || !onayTam} className="dugme dugme-koyu mt-2 disabled:cursor-not-allowed disabled:opacity-40 !min-h-[52px] w-full !text-[16px] sm:w-auto sm:self-start sm:!px-10">
         {bekliyor ? "Gönderiliyor…" : "Başvuruyu gönder"}
       </button>
     </form>

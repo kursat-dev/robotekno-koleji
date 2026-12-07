@@ -21,7 +21,7 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
       "Yalnızca Bursluluk Sınavı başvurusunda: öğrencinin T.C. kimlik numarası ve seçilen sınav oturumu",
       "Yalnızca Bursluluk Sınavı başvurusunda veliye ait: ad soyad, cep telefonu numarası, e-posta adresi (isteğe bağlı)",
       "Başvurunun yapıldığı tarih ve saat ile açık rıza onayının verildiği zaman",
-      "Ticari elektronik ileti izni verip vermediğiniz ve izin verdiyseniz zamanı",
+      "Ticari elektronik ileti izninin verildiği zaman",
     ],
   },
   {
@@ -32,7 +32,7 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
       "Başvuruyla ilgili olarak veliyle iletişime geçilmesi; sınav, görüşme ve kayıt süreçleri hakkında bilgi verilmesi",
       "Bursluluk sınavına katılacak öğrencinin kimliğinin doğrulanması ve sınav kaydının oluşturulması",
       "Başvuru kayıtlarının tutulması ve yasal yükümlülüklerin yerine getirilmesi",
-      "Yalnızca ayrıca izin vermeniz hâlinde: e-posta ve SMS ile duyuru, bülten, kutlama, anket ve kampanya bilgisi gönderilmesi",
+      "Başvuru sırasında verdiğiniz ticari elektronik ileti izni kapsamında: e-posta ve SMS ile duyuru, bülten, kutlama, anket ve kampanya bilgisi gönderilmesi",
     ],
   },
   {
@@ -45,7 +45,7 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
   {
     baslik: "5. Aktarım",
     paragraflar: [
-      "Kişisel verileriniz satılmaz. Ticari elektronik ileti izni verdiyseniz iletişim bilgileriniz, yalnızca SMS ve e-posta gönderiminin yapılabilmesi için, gerekli güvenlik önlemleri alınarak bu hizmeti sağlayan firmalarla paylaşılır. Veriler, sitenin barındırma ve veritabanı hizmetini sağlayan hizmet sağlayıcıların sunucularında saklanır; bu sunucular yurt dışında bulunabilir. Veriler ayrıca yalnızca yasal bir zorunluluk bulunması hâlinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir.",
+      "Kişisel verileriniz satılmaz. Verdiğiniz ticari elektronik ileti izni kapsamında iletişim bilgileriniz, yalnızca SMS ve e-posta gönderiminin yapılabilmesi için, gerekli güvenlik önlemleri alınarak bu hizmeti sağlayan firmalarla paylaşılır. Veriler, sitenin barındırma ve veritabanı hizmetini sağlayan hizmet sağlayıcıların sunucularında saklanır; bu sunucular yurt dışında bulunabilir. Veriler ayrıca yalnızca yasal bir zorunluluk bulunması hâlinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir.",
     ],
   },
   {

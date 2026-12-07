@@ -35,6 +35,7 @@ const semasi = z
   veliEposta: z.union([z.literal(""), z.email("E-posta adresi geçersiz.").max(160)]),
   mesaj: z.string().trim().max(1000),
   kvkk: z.literal("on", { message: "Devam etmek için onay kutusunu işaretleyin." }),
+  iletiIzni: z.literal("on", { message: "Devam etmek için onay kutusunu işaretleyin." }),
   })
   .superRefine((d, ctx) => {
     const hata = (alan: string, message: string) => ctx.addIssue({ code: "custom", path: [alan], message });
@@ -75,6 +76,7 @@ export async function basvuruGonder(_: BasvuruDurumu, form: FormData): Promise<B
     ...degerler,
     veliEposta: degerler.veliEposta.trim(),
     kvkk: form.get("kvkk") ?? "",
+    iletiIzni: form.get("iletiIzni") ?? "",
   });
   if (!s.success) {
     const alanlar: Record<string, string> = {};
@@ -93,7 +95,7 @@ export async function basvuruGonder(_: BasvuruDurumu, form: FormData): Promise<B
     tcKimlik: burs ? s.data.tcKimlik : "",
     ogrenciTelefon: `0${s.data.ogrenciTelefon}`,
     sinavOturumu: burs && SINAV_OTURUMLARI.length > 0 ? s.data.sinavOturumu : "",
-    iletiIzniZamani: form.get("iletiIzni") === "on" ? new Date() : null,
+    iletiIzniZamani: new Date(),
     tur: s.data.tur,
     ogrenciAd: s.data.ogrenciAd,
     sinif: s.data.sinif,

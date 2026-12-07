@@ -28,9 +28,9 @@ export default function IletiIzniSayfasi() {
             </p>
           ))}
           <section data-belir className="mt-10 rounded-kart bg-yumusak p-6">
-            <h2 className="mb-2 text-[22px] tracking-[-0.045em] text-murekkep">İzin isteğe bağlıdır</h2>
+            <h2 className="mb-2 text-[22px] tracking-[-0.045em] text-murekkep">İzni geri alma</h2>
             <p>
-              Bu onayı vermeden de başvuru yapabilirsiniz. Verdiğiniz izni dilediğiniz zaman{" "}
+              Verdiğiniz izni dilediğiniz zaman{" "}
               <a href={`mailto:${SITE.eposta}`} className="font-medium underline underline-offset-2">
                 {SITE.eposta}
               </a>{" "}
