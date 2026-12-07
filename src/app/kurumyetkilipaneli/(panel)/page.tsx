@@ -48,7 +48,7 @@ export default async function GenelBakis() {
                 <span className="min-w-0">
                   <span className="block truncate text-[15.5px] font-medium">{b.ogrenciAd}</span>
                   <span className="block text-[13.5px] text-ikincil">
-                    {BASVURU_TURLERI[b.tur as BasvuruTuru]?.ad} · {b.sinif} · {tarihYaz(b.olusturma, true)}
+                    {[BASVURU_TURLERI[b.tur as BasvuruTuru]?.ad, b.sinif, tarihYaz(b.olusturma, true)].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {b.durum === "yeni" && <Rozet ton="turuncu">Yeni</Rozet>}

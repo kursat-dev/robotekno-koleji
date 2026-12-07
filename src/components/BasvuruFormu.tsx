@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { startTransition, useActionState } from "react";
 import { basvuruGonder, type BasvuruDurumu } from "@/app/(site)/basvuru-eylem";
-import { BASVURU_SINIFLARI } from "@/lib/site";
+import { BASVURU_SINIFLARI, SINAV_OTURUMLARI } from "@/lib/site";
 import { Simge } from "./Simge";
 
 function Alan({
@@ -52,6 +52,7 @@ function Alan({
 
 export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit"; damga: string }) {
   const [durum, gonder, bekliyor] = useActionState(basvuruGonder, null);
+  const burs = tur === "bursluluk";
 
   if (durum?.tamam) {
     return (
@@ -99,8 +100,21 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
         <Alan ad="ogrenciAd" etiket="Öğrencinin adı soyadı" durum={durum} zorunlu>
           {(o) => <input {...o} type="text" autoComplete="off" maxLength={120} className="alan" />}
         </Alan>
+        {burs && (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Alan ad="tcKimlik" etiket="T.C. kimlik numarası" durum={durum} zorunlu ipucu="Öğrencinin 11 haneli kimlik numarası.">
+              {(o) => <input {...o} type="text" inputMode="numeric" autoComplete="off" pattern="[0-9]{11}" maxLength={11} className="alan" />}
+            </Alan>
+            <Alan ad="ogrenciTelefon" etiket="Telefon numarası" durum={durum} zorunlu>
+              {(o) => <input {...o} type="tel" inputMode="tel" autoComplete="off" placeholder="05XX XXX XX XX" maxLength={20} className="alan" />}
+            </Alan>
+          </div>
+        )}
         <div className="grid gap-5 sm:grid-cols-2">
-          <Alan ad="sinif" etiket={tur === "erken_kayit" ? "Kayıt olacağı sınıf" : "Şu an okuduğu sınıf"} durum={durum} zorunlu>
+          <Alan ad="mevcutOkul" etiket={burs ? "Eğitim gördüğü okul" : "Şu anki okulu"} durum={durum} zorunlu={burs}>
+            {(o) => <input {...o} type="text" autoComplete="off" maxLength={160} className="alan" />}
+          </Alan>
+          <Alan ad="sinif" etiket={burs ? "Sınıfı" : "Kayıt olacağı sınıf"} durum={durum} zorunlu={!burs}>
             {(o) => (
               <select {...o} className="alan">
                 <option value="">Seçin</option>
@@ -112,10 +126,21 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
               </select>
             )}
           </Alan>
-          <Alan ad="mevcutOkul" etiket="Şu anki okulu" durum={durum}>
-            {(o) => <input {...o} type="text" autoComplete="off" maxLength={160} className="alan" />}
-          </Alan>
         </div>
+        {burs && SINAV_OTURUMLARI.length > 0 && (
+          <Alan ad="sinavOturumu" etiket="Sınav oturumu" durum={durum} zorunlu>
+            {(o) => (
+              <select {...o} className="alan">
+                <option value="">Seçin</option>
+                {SINAV_OTURUMLARI.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Alan>
+        )}
       </fieldset>
 
       <fieldset className="mt-3 flex flex-col gap-5">
@@ -124,16 +149,18 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
           {(o) => <input {...o} type="text" autoComplete="name" maxLength={120} className="alan" />}
         </Alan>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Alan ad="veliTelefon" etiket="Cep telefonu" durum={durum} zorunlu ipucu="Sizi bu numaradan arayacağız.">
+          <Alan ad="veliTelefon" etiket="Veli telefon numarası" durum={durum} zorunlu ipucu="Sizi bu numaradan arayacağız.">
             {(o) => <input {...o} type="tel" inputMode="tel" autoComplete="tel" placeholder="05XX XXX XX XX" maxLength={20} className="alan" />}
           </Alan>
-          <Alan ad="veliEposta" etiket="E-posta" durum={durum}>
-            {(o) => <input {...o} type="email" inputMode="email" autoComplete="email" maxLength={160} className="alan" />}
+          <Alan ad="veliEposta" etiket="Veli e-posta adresi" durum={durum}>
+            {(o) => <input {...o} type="email" inputMode="email" autoComplete="email" placeholder="ornek@ornek.com" maxLength={160} className="alan" />}
           </Alan>
         </div>
-        <Alan ad="mesaj" etiket="Eklemek istedikleriniz" durum={durum}>
-          {(o) => <textarea {...o} rows={4} maxLength={1000} className="alan" />}
-        </Alan>
+        {!burs && (
+          <Alan ad="mesaj" etiket="Eklemek istedikleriniz" durum={durum}>
+            {(o) => <textarea {...o} rows={4} maxLength={1000} className="alan" />}
+          </Alan>
+        )}
       </fieldset>
 
       <div>
@@ -149,6 +176,16 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
         </label>
         {durum?.alanlar?.kvkk && <p className="mt-1.5 pl-8 text-[13.5px] text-[#b42318]">{durum.alanlar.kvkk}</p>}
       </div>
+
+      <label className="flex items-start gap-3 text-[14.5px] leading-[1.5]">
+        <input type="checkbox" name="iletiIzni" className="mt-0.5 size-5 shrink-0 accent-[#171717]" />
+        <span>
+          <Link href="/ticari-ileti-izni" target="_blank" className="font-medium underline underline-offset-2">
+            Ticari Elektronik İleti İzni Aydınlatma ve Onay Metni
+          </Link>
+          ’nde belirtilen amaçlarla tarafıma e-posta ve SMS gönderilmesine onay veriyorum. <span className="text-soluk">(isteğe bağlı)</span>
+        </span>
+      </label>
 
       <button type="submit" disabled={bekliyor} className="dugme dugme-koyu mt-2 !min-h-[52px] w-full !text-[16px] sm:w-auto sm:self-start sm:!px-10">
         {bekliyor ? "Gönderiliyor…" : "Başvuruyu gönder"}

@@ -54,7 +54,7 @@ export default async function Basvurular({ searchParams }: { searchParams: Promi
                 <span className="min-w-0">
                   <span className="block truncate text-[15.5px] font-medium">{b.ogrenciAd}</span>
                   <span className="block text-[13.5px] text-ikincil">
-                    {BASVURU_TURLERI[b.tur as BasvuruTuru]?.ad} · {b.sinif}
+                    {[BASVURU_TURLERI[b.tur as BasvuruTuru]?.ad, b.sinif].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 <span className="hidden min-w-0 md:block">

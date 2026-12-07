@@ -50,10 +50,23 @@ export default async function BasvuruDetayi({ params }: { params: Promise<{ id: 
 
       <dl className="divide-y divide-cizgi rounded-2xl border border-cizgi">
         <Satir ad="Öğrenci">{b.ogrenciAd}</Satir>
+        {b.tur === "bursluluk" && (
+          <>
+            <Satir ad="T.C. kimlik no">{b.tcKimlik}</Satir>
+            <Satir ad="Öğrenci telefonu">
+              {b.ogrenciTelefon && (
+                <a href={`tel:${b.ogrenciTelefon}`} className="underline underline-offset-2">
+                  {b.ogrenciTelefon}
+                </a>
+              )}
+            </Satir>
+          </>
+        )}
         <Satir ad="Sınıf">{b.sinif}</Satir>
-        <Satir ad="Şu anki okulu">{b.mevcutOkul}</Satir>
+        <Satir ad="Okulu">{b.mevcutOkul}</Satir>
+        {b.sinavOturumu && <Satir ad="Sınav oturumu">{b.sinavOturumu}</Satir>}
         <Satir ad="Veli">{b.veliAd}</Satir>
-        <Satir ad="Telefon">
+        <Satir ad="Veli telefonu">
           <a href={`tel:${b.veliTelefon}`} className="font-medium underline underline-offset-2">
             {b.veliTelefon}
           </a>
@@ -61,6 +74,7 @@ export default async function BasvuruDetayi({ params }: { params: Promise<{ id: 
         <Satir ad="E-posta">{b.veliEposta && <a href={`mailto:${b.veliEposta}`} className="underline underline-offset-2">{b.veliEposta}</a>}</Satir>
         <Satir ad="Not">{b.mesaj}</Satir>
         <Satir ad="KVKK onayı">{tarihYaz(b.kvkkOnayZamani, true)}</Satir>
+        <Satir ad="SMS / e-posta izni">{b.iletiIzniZamani ? `Verdi · ${tarihYaz(b.iletiIzniZamani, true)}` : "Vermedi"}</Satir>
       </dl>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cizgi p-4">

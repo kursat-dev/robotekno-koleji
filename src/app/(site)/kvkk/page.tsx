@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Bolum, SayfaBasligi } from "@/components/Parcalar";
-import { SITE } from "@/lib/site";
+import { SITE, VERI_SORUMLUSU } from "@/lib/site";
 
 export const metadata: Metadata = { title: "KVKK Aydınlatma Metni", description: "Kişisel verilerin işlenmesine ilişkin aydınlatma metni." };
 
@@ -9,7 +9,7 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
   {
     baslik: "1. Veri sorumlusu",
     paragraflar: [
-      `6698 sayılı Kişisel Verilerin Korunması Kanunu (“Kanun”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla ${SITE.ad} (“Okul”) tarafından aşağıda açıklanan kapsamda işlenmektedir.`,
+      `6698 sayılı Kişisel Verilerin Korunması Kanunu (“Kanun”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla ${SITE.ad}’ni işleten ${VERI_SORUMLUSU} (“Okul”) tarafından aşağıda açıklanan kapsamda işlenmektedir.`,
       `Adres: ${SITE.adres}`,
     ],
   },
@@ -17,10 +17,12 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
     baslik: "2. İşlenen kişisel veriler",
     paragraflar: ["Bu sitedeki Erken Kayıt ve Bursluluk Sınavı başvuru formları aracılığıyla yalnızca aşağıdaki veriler toplanır:"],
     liste: [
-      "Öğrenciye ait: ad soyad, sınıf, hâlen öğrenim gördüğü okul (isteğe bağlı)",
+      "Öğrenciye ait: ad soyad, sınıf, hâlen öğrenim gördüğü okul",
+      "Yalnızca Bursluluk Sınavı başvurusunda öğrenciye ait: T.C. kimlik numarası, telefon numarası ve seçilen sınav oturumu",
       "Veliye ait: ad soyad, cep telefonu numarası, e-posta adresi (isteğe bağlı)",
       "Formda “eklemek istedikleriniz” alanına kendi isteğinizle yazdığınız bilgiler",
       "Başvurunun yapıldığı tarih ve saat ile açık rıza onayının verildiği zaman",
+      "Ticari elektronik ileti izni verip vermediğiniz ve izin verdiyseniz zamanı",
     ],
   },
   {
@@ -29,7 +31,9 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
     liste: [
       "Erken kayıt ve bursluluk sınavı başvurularının alınması ve değerlendirilmesi",
       "Başvuruyla ilgili olarak veliyle iletişime geçilmesi; sınav, görüşme ve kayıt süreçleri hakkında bilgi verilmesi",
+      "Bursluluk sınavına katılacak öğrencinin kimliğinin doğrulanması ve sınav kaydının oluşturulması",
       "Başvuru kayıtlarının tutulması ve yasal yükümlülüklerin yerine getirilmesi",
+      "Yalnızca ayrıca izin vermeniz hâlinde: e-posta ve SMS ile duyuru, bülten, kutlama, anket ve kampanya bilgisi gönderilmesi",
     ],
   },
   {
@@ -42,7 +46,7 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
   {
     baslik: "5. Aktarım",
     paragraflar: [
-      "Kişisel verileriniz üçüncü kişilerle pazarlama amacıyla paylaşılmaz, satılmaz. Veriler, sitenin barındırma ve veritabanı hizmetini sağlayan hizmet sağlayıcıların sunucularında saklanır; bu sunucular yurt dışında bulunabilir. Veriler ayrıca yalnızca yasal bir zorunluluk bulunması hâlinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir.",
+      "Kişisel verileriniz satılmaz. Ticari elektronik ileti izni verdiyseniz iletişim bilgileriniz, yalnızca SMS ve e-posta gönderiminin yapılabilmesi için, gerekli güvenlik önlemleri alınarak bu hizmeti sağlayan firmalarla paylaşılır. Veriler, sitenin barındırma ve veritabanı hizmetini sağlayan hizmet sağlayıcıların sunucularında saklanır; bu sunucular yurt dışında bulunabilir. Veriler ayrıca yalnızca yasal bir zorunluluk bulunması hâlinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir.",
     ],
   },
   {

@@ -22,17 +22,21 @@ export async function GET(istek: Request) {
     .orderBy(desc(schema.basvurular.olusturma));
 
   const satirlar = [
-    ["Tarih", "Başvuru", "Öğrenci", "Sınıf", "Şu anki okulu", "Veli", "Telefon", "E-posta", "Not", "Durum"],
+    ["Tarih", "Başvuru", "Öğrenci", "T.C. kimlik no", "Öğrenci telefonu", "Sınıf", "Okulu", "Sınav oturumu", "Veli", "Veli telefonu", "E-posta", "Not", "SMS / e-posta izni", "Durum"],
     ...liste.map((b) => [
       tarihYaz(b.olusturma, true),
       BASVURU_TURLERI[b.tur as BasvuruTuru]?.ad ?? b.tur,
       b.ogrenciAd,
+      b.tcKimlik,
+      b.ogrenciTelefon,
       b.sinif,
       b.mevcutOkul,
+      b.sinavOturumu,
       b.veliAd,
       b.veliTelefon,
       b.veliEposta,
       b.mesaj,
+      b.iletiIzniZamani ? "Evet" : "Hayır",
       DURUMLAR[b.durum as Durum] ?? b.durum,
     ]),
   ];

@@ -42,11 +42,17 @@ export const basvurular = pgTable(
     ogrenciAd: text("ogrenci_ad").notNull(),
     sinif: text("sinif").notNull(),
     mevcutOkul: text("mevcut_okul").notNull().default(""),
+    // Yalnızca bursluluk sınavı başvurusunda istenir.
+    tcKimlik: text("tc_kimlik").notNull().default(""),
+    ogrenciTelefon: text("ogrenci_telefon").notNull().default(""),
+    sinavOturumu: text("sinav_oturumu").notNull().default(""),
     veliAd: text("veli_ad").notNull(),
     veliTelefon: text("veli_telefon").notNull(),
     veliEposta: text("veli_eposta").notNull().default(""),
     mesaj: text("mesaj").notNull().default(""),
     kvkkOnayZamani: zaman("kvkk_onay_zamani").notNull(),
+    // Ticari elektronik ileti (SMS / e-posta) izni verildiyse zamanı; verilmediyse boş.
+    iletiIzniZamani: zaman("ileti_izni_zamani"),
     durum: text("durum").notNull().default("yeni"), // yeni | arandi | tamamlandi
     olusturma: zaman("olusturma").notNull().defaultNow(),
   },

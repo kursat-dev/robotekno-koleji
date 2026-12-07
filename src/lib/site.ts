@@ -37,6 +37,15 @@ export const MENU = [
 /** Bursluluk sınavı için son başvuru tarihi. Boş bırakılırsa sitede gösterilmez. */
 export const BURSLULUK_SON_BASVURU = "10 Ocak 2027";
 
+/**
+ * Bursluluk sınavı oturumları (ör. "16 Ocak 2027 Cumartesi 10.00").
+ * Okuldan gelince buraya yazılır; boşken formda oturum sorulmaz.
+ */
+export const SINAV_OTURUMLARI: string[] = [];
+
+/** Kişisel verilerde veri sorumlusu olan şirketin unvanı (okulun kendi onay metninden). */
+export const VERI_SORUMLUSU = "Ünallar Özel Eğitim Hizmetleri Ticaret Limited Şirketi";
+
 /** Başvuru formlarında seçilebilen sınıflar. */
 export const BASVURU_SINIFLARI = ["8. sınıf", "9. sınıf", "10. sınıf"] as const;
 
