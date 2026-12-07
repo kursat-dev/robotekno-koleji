@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { startTransition, useActionState } from "react";
 import { basvuruGonder, type BasvuruDurumu } from "@/app/(site)/basvuru-eylem";
-import { BASVURU_SINIFLARI, SINAV_OTURUMLARI } from "@/lib/site";
+import { BASVURU_SINIFLARI, BURSLULUK_SINIFLARI, SINAV_OTURUMLARI } from "@/lib/site";
 import { Simge } from "./Simge";
 
 function Alan({
@@ -96,29 +96,31 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
       )}
 
       <fieldset className="flex flex-col gap-5">
-        <legend className="etiket mb-4">{`{ öğrenci }`}</legend>
+        {burs && <legend className="etiket mb-4">{`{ öğrenci }`}</legend>}
         <Alan ad="ogrenciAd" etiket="Öğrencinin adı soyadı" durum={durum} zorunlu>
           {(o) => <input {...o} type="text" autoComplete="off" maxLength={120} className="alan" />}
         </Alan>
-        {burs && (
-          <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
+          {burs && (
             <Alan ad="tcKimlik" etiket="T.C. kimlik numarası" durum={durum} zorunlu ipucu="Öğrencinin 11 haneli kimlik numarası.">
               {(o) => <input {...o} type="text" inputMode="numeric" autoComplete="off" pattern="[0-9]{11}" maxLength={11} className="alan" />}
             </Alan>
-            <Alan ad="ogrenciTelefon" etiket="Telefon numarası" durum={durum} zorunlu>
-              {(o) => <input {...o} type="tel" inputMode="tel" autoComplete="off" placeholder="05XX XXX XX XX" maxLength={20} className="alan" />}
+          )}
+          <div className={burs ? "" : "sm:col-span-2"}>
+            <Alan ad="ogrenciTelefon" etiket="Telefon numarası" durum={durum} zorunlu ipucu={burs ? undefined : "Sizi bu numaradan arayacağız."}>
+              {(o) => <input {...o} type="tel" inputMode="tel" autoComplete="tel" placeholder="05XX XXX XX XX" maxLength={20} className="alan" />}
             </Alan>
           </div>
-        )}
+        </div>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Alan ad="mevcutOkul" etiket={burs ? "Eğitim gördüğü okul" : "Şu anki okulu"} durum={durum} zorunlu={burs}>
+          <Alan ad="mevcutOkul" etiket={burs ? "Eğitim gördüğü okul" : "Eğitim gördüğü / mezun olduğu okul"} durum={durum} zorunlu>
             {(o) => <input {...o} type="text" autoComplete="off" maxLength={160} className="alan" />}
           </Alan>
-          <Alan ad="sinif" etiket={burs ? "Sınıfı" : "Kayıt olacağı sınıf"} durum={durum} zorunlu={!burs}>
+          <Alan ad="sinif" etiket="Sınıfı" durum={durum} zorunlu={!burs}>
             {(o) => (
               <select {...o} className="alan">
                 <option value="">Seçin</option>
-                {BASVURU_SINIFLARI.map((s) => (
+                {(burs ? BURSLULUK_SINIFLARI : BASVURU_SINIFLARI).map((s) => (
                   <option key={s} value={s}>
                     {s}
                   </option>
@@ -130,7 +132,7 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
         {burs && SINAV_OTURUMLARI.length > 0 && (
           <Alan ad="sinavOturumu" etiket="Sınav oturumu" durum={durum} zorunlu>
             {(o) => (
-              <select {...o} className="alan">
+              <select {...o} defaultValue={o.defaultValue || (SINAV_OTURUMLARI.length === 1 ? SINAV_OTURUMLARI[0] : "")} className="alan">
                 <option value="">Seçin</option>
                 {SINAV_OTURUMLARI.map((s) => (
                   <option key={s} value={s}>
@@ -143,25 +145,22 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
         )}
       </fieldset>
 
-      <fieldset className="mt-3 flex flex-col gap-5">
-        <legend className="etiket mb-4">{`{ veli }`}</legend>
-        <Alan ad="veliAd" etiket="Velinin adı soyadı" durum={durum} zorunlu>
-          {(o) => <input {...o} type="text" autoComplete="name" maxLength={120} className="alan" />}
-        </Alan>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Alan ad="veliTelefon" etiket="Veli telefon numarası" durum={durum} zorunlu ipucu="Sizi bu numaradan arayacağız.">
-            {(o) => <input {...o} type="tel" inputMode="tel" autoComplete="tel" placeholder="05XX XXX XX XX" maxLength={20} className="alan" />}
+      {burs && (
+        <fieldset className="mt-3 flex flex-col gap-5">
+          <legend className="etiket mb-4">{`{ veli }`}</legend>
+          <Alan ad="veliAd" etiket="Velinin adı soyadı" durum={durum} zorunlu>
+            {(o) => <input {...o} type="text" autoComplete="name" maxLength={120} className="alan" />}
           </Alan>
-          <Alan ad="veliEposta" etiket="Veli e-posta adresi" durum={durum}>
-            {(o) => <input {...o} type="email" inputMode="email" autoComplete="email" placeholder="ornek@ornek.com" maxLength={160} className="alan" />}
-          </Alan>
-        </div>
-        {!burs && (
-          <Alan ad="mesaj" etiket="Eklemek istedikleriniz" durum={durum}>
-            {(o) => <textarea {...o} rows={4} maxLength={1000} className="alan" />}
-          </Alan>
-        )}
-      </fieldset>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Alan ad="veliTelefon" etiket="Veli telefon numarası" durum={durum} zorunlu ipucu="Sizi bu numaradan arayacağız.">
+              {(o) => <input {...o} type="tel" inputMode="tel" autoComplete="tel" placeholder="05XX XXX XX XX" maxLength={20} className="alan" />}
+            </Alan>
+            <Alan ad="veliEposta" etiket="Veli e-posta adresi" durum={durum}>
+              {(o) => <input {...o} type="email" inputMode="email" autoComplete="email" placeholder="ornek@ornek.com" maxLength={160} className="alan" />}
+            </Alan>
+          </div>
+        </fieldset>
+      )}
 
       <div>
         <label className="flex items-start gap-3 text-[14.5px] leading-[1.5]">
@@ -183,7 +182,7 @@ export function BasvuruFormu({ tur, damga }: { tur: "bursluluk" | "erken_kayit";
           <Link href="/ticari-ileti-izni" target="_blank" className="font-medium underline underline-offset-2">
             Ticari Elektronik İleti İzni Aydınlatma ve Onay Metni
           </Link>
-          ’nde belirtilen amaçlarla tarafıma e-posta ve SMS gönderilmesine onay veriyorum. <span className="text-soluk">(isteğe bağlı)</span>
+          ’ni okudum, tarafıma ticari elektronik ileti gönderilmesini onaylıyorum. <span className="text-soluk">(isteğe bağlı)</span>
         </span>
       </label>
 

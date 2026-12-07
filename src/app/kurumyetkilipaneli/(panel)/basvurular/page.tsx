@@ -58,8 +58,8 @@ export default async function Basvurular({ searchParams }: { searchParams: Promi
                   </span>
                 </span>
                 <span className="hidden min-w-0 md:block">
-                  <span className="block truncate text-[14.5px]">{b.veliAd}</span>
-                  <span className="block text-[13.5px] text-ikincil">{b.veliTelefon}</span>
+                  <span className="block truncate text-[14.5px]">{b.veliAd || "—"}</span>
+                  <span className="block text-[13.5px] text-ikincil">{b.veliTelefon || b.ogrenciTelefon}</span>
                 </span>
                 <span className="hidden text-[13.5px] text-ikincil md:block">{tarihYaz(b.olusturma, true)}</span>
                 <Rozet ton={TON[b.durum as Durum] ?? "gri"}>{DURUMLAR[b.durum as Durum] ?? b.durum}</Rozet>

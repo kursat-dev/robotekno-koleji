@@ -38,16 +38,18 @@ export const MENU = [
 export const BURSLULUK_SON_BASVURU = "10 Ocak 2027";
 
 /**
- * Bursluluk sınavı oturumları (ör. "16 Ocak 2027 Cumartesi 10.00").
- * Okuldan gelince buraya yazılır; boşken formda oturum sorulmaz.
+ * Bursluluk sınavı oturumları. Boş bırakılırsa formda oturum sorulmaz.
  */
-export const SINAV_OTURUMLARI: string[] = [];
+export const SINAV_OTURUMLARI: string[] = ["10 Ocak 2027, saat 10.00"];
 
 /** Kişisel verilerde veri sorumlusu olan şirketin unvanı (okulun kendi onay metninden). */
 export const VERI_SORUMLUSU = "Ünallar Özel Eğitim Hizmetleri Ticaret Limited Şirketi";
 
-/** Başvuru formlarında seçilebilen sınıflar. */
+/** Erken kayıt formunda seçilebilen sınıflar. */
 export const BASVURU_SINIFLARI = ["8. sınıf", "9. sınıf", "10. sınıf"] as const;
+
+/** Bursluluk sınavına başvurabilen sınıflar. */
+export const BURSLULUK_SINIFLARI: readonly string[] = ["8. sınıf", "9. sınıf"];
 
 /**
  * Ana sayfa hero'sundaki sayılar (ör. { deger: "450+", etiket: "Öğrenci" }).
@@ -129,7 +131,7 @@ export const SSS = [
   {
     soru: "Bursluluk sınavına nasıl başvurabilirim?",
     yanit:
-      "8, 9 ve 10. sınıf öğrencileri bu sitedeki Bursluluk Sınavı formunu doldurarak başvurabilir. Son başvuru tarihi 10 Ocak 2027’dir. Başvurunuz bize ulaştıktan sonra sınav tarihi ve yeri için sizi ararız.",
+      "8 ve 9. sınıf öğrencileri bu sitedeki Bursluluk Sınavı formunu doldurarak başvurabilir. Sınav 10 Ocak 2027 günü saat 10.00’da yapılacaktır. Başvurunuz bize ulaştıktan sonra bilgi vermek için sizi ararız.",
   },
   {
     soru: "Erken kayıt kimler için?",

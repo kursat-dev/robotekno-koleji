@@ -17,10 +17,9 @@ const BOLUMLER: { baslik: string; paragraflar: string[]; liste?: string[] }[] = 
     baslik: "2. İşlenen kişisel veriler",
     paragraflar: ["Bu sitedeki Erken Kayıt ve Bursluluk Sınavı başvuru formları aracılığıyla yalnızca aşağıdaki veriler toplanır:"],
     liste: [
-      "Öğrenciye ait: ad soyad, sınıf, hâlen öğrenim gördüğü okul",
-      "Yalnızca Bursluluk Sınavı başvurusunda öğrenciye ait: T.C. kimlik numarası, telefon numarası ve seçilen sınav oturumu",
-      "Veliye ait: ad soyad, cep telefonu numarası, e-posta adresi (isteğe bağlı)",
-      "Formda “eklemek istedikleriniz” alanına kendi isteğinizle yazdığınız bilgiler",
+      "Öğrenciye ait: ad soyad, telefon numarası, sınıf, öğrenim gördüğü ya da mezun olduğu okul",
+      "Yalnızca Bursluluk Sınavı başvurusunda: öğrencinin T.C. kimlik numarası ve seçilen sınav oturumu",
+      "Yalnızca Bursluluk Sınavı başvurusunda veliye ait: ad soyad, cep telefonu numarası, e-posta adresi (isteğe bağlı)",
       "Başvurunun yapıldığı tarih ve saat ile açık rıza onayının verildiği zaman",
       "Ticari elektronik ileti izni verip vermediğiniz ve izin verdiyseniz zamanı",
     ],

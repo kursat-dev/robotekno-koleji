@@ -10,8 +10,8 @@ export default function Sayfa() {
       tur="bursluluk"
       sonTarih={BURSLULUK_SON_BASVURU || undefined}
       baslik="Bursluluk Sınavı"
-      aciklama="8, 9 ve 10. sınıf öğrencileri için. Formu doldurun; sınav tarihi ve yeri için sizi arayalım."
-      adimlar={["Formu doldurup gönderin.", "Sizi arayıp sınav günü ve saati hakkında bilgi verelim.", "Öğrencimiz sınava katılsın; sonucu size bildirelim."]}
+      aciklama="8 ve 9. sınıf öğrencileri için. Sınav 10 Ocak 2027 günü saat 10.00’da. Formu doldurun, bilgi vermek için sizi arayalım."
+      adimlar={["Formu doldurup gönderin.", "Sizi arayıp sınav hakkında bilgi verelim.", "Öğrencimiz sınava katılsın; sonucu size bildirelim."]}
     />
   );
 }

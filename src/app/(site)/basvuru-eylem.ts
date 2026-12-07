@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { vt, schema } from "@/db";
 import { hizSiniri, imzaDogru, istemciIp } from "@/lib/guvenlik";
-import { BASVURU_SINIFLARI, SINAV_OTURUMLARI } from "@/lib/site";
+import { BASVURU_SINIFLARI, BURSLULUK_SINIFLARI, SINAV_OTURUMLARI } from "@/lib/site";
 import { BASVURU_TURLERI } from "@/lib/turler";
 
 export type BasvuruDurumu = { tamam?: boolean; hata?: string; alanlar?: Record<string, string>; degerler?: Record<string, string> } | null;
@@ -30,22 +30,26 @@ const semasi = z
   tcKimlik: z.string().transform((v) => v.replace(/\s/g, "")),
   ogrenciTelefon: z.string().transform(telefon),
   sinavOturumu: z.string().trim().max(120),
-  veliAd: z.string().trim().min(5, "Velinin adını ve soyadını yazın.").max(120),
-  veliTelefon: z.string().transform(telefon).refine((v) => /^5\d{9}$/.test(v), TELEFON_HATASI),
+  veliAd: z.string().trim().max(120),
+  veliTelefon: z.string().transform(telefon),
   veliEposta: z.union([z.literal(""), z.email("E-posta adresi geçersiz.").max(160)]),
   mesaj: z.string().trim().max(1000),
   kvkk: z.literal("on", { message: "Devam etmek için onay kutusunu işaretleyin." }),
   })
   .superRefine((d, ctx) => {
     const hata = (alan: string, message: string) => ctx.addIssue({ code: "custom", path: [alan], message });
+    // İki formda da zorunlu: telefon ve okul.
+    if (!/^5\d{9}$/.test(d.ogrenciTelefon)) hata("ogrenciTelefon", TELEFON_HATASI);
+    if (d.mevcutOkul.length < 2) hata("mevcutOkul", "Okulun adını yazın.");
     if (d.tur === "erken_kayit") {
       if (!d.sinif) hata("sinif", "Sınıf seçin.");
       return;
     }
-    // Bursluluk sınavına özel zorunlu alanlar.
+    // Bursluluk sınavına özel alanlar.
+    if (d.sinif && !BURSLULUK_SINIFLARI.includes(d.sinif)) hata("sinif", "Bursluluk sınavına 8 ve 9. sınıflar başvurabilir.");
     if (!tcGecerli(d.tcKimlik)) hata("tcKimlik", "11 haneli T.C. kimlik numarasını kontrol edin.");
-    if (!/^5\d{9}$/.test(d.ogrenciTelefon)) hata("ogrenciTelefon", TELEFON_HATASI);
-    if (d.mevcutOkul.length < 2) hata("mevcutOkul", "Şu anda okuduğu okulun adını yazın.");
+    if (d.veliAd.length < 5) hata("veliAd", "Velinin adını ve soyadını yazın.");
+    if (!/^5\d{9}$/.test(d.veliTelefon)) hata("veliTelefon", TELEFON_HATASI);
     if (SINAV_OTURUMLARI.length > 0 && !SINAV_OTURUMLARI.includes(d.sinavOturumu)) hata("sinavOturumu", "Sınav oturumu seçin.");
   });
 
@@ -87,17 +91,17 @@ export async function basvuruGonder(_: BasvuruDurumu, form: FormData): Promise<B
   const db = await vt();
   await db.insert(schema.basvurular).values({
     tcKimlik: burs ? s.data.tcKimlik : "",
-    ogrenciTelefon: burs ? `0${s.data.ogrenciTelefon}` : "",
+    ogrenciTelefon: `0${s.data.ogrenciTelefon}`,
     sinavOturumu: burs && SINAV_OTURUMLARI.length > 0 ? s.data.sinavOturumu : "",
     iletiIzniZamani: form.get("iletiIzni") === "on" ? new Date() : null,
     tur: s.data.tur,
     ogrenciAd: s.data.ogrenciAd,
     sinif: s.data.sinif,
     mevcutOkul: s.data.mevcutOkul,
-    veliAd: s.data.veliAd,
-    veliTelefon: `0${s.data.veliTelefon}`,
-    veliEposta: s.data.veliEposta,
-    mesaj: burs ? "" : s.data.mesaj,
+    veliAd: burs ? s.data.veliAd : "",
+    veliTelefon: burs ? `0${s.data.veliTelefon}` : "",
+    veliEposta: burs ? s.data.veliEposta : "",
+    mesaj: "",
     kvkkOnayZamani: new Date(),
   });
   return { tamam: true };
